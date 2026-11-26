@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "variantKey": "default",
+  "visibility": "public",
+  "headline": "Learn anything in small, useful steps",
+  "summary": "Choose from 14 courses and 322 lessons, or make a course from your goals and notes. Practise with questions, games, listening, writing and speaking, then return to your next lesson. Optional AI help uses shared Goalmatic credits.",
+  "bestFor": [
+    "Independent learners",
+    "Technical skills",
+    "English and IELTS practice",
+    "Nigerian language foundations"
+  ],
+  "benefits": [
+    {
+      "id": "benefit-2ca8fb9c593b41cc",
+      "title": "Make a clear path",
+      "description": "Turn a learning goal, note, or chosen page into a short course you can review and adjust."
+    },
+    {
+      "id": "benefit-8f86b6286b3e4090",
+      "title": "Practise, do not just read",
+      "description": "Use questions, matching, ordering, timed writing, speaking rehearsal, and self-review to make progress visible."
+    },
+    {
+      "id": "benefit-cc796cfdce2a43a4",
+      "title": "Explore a growing Library",
+      "description": "Choose from 14 courses and 322 lessons, including technical foundations, English, and original IELTS Academic and General Training practice."
+    },
+    {
+      "id": "benefit-5d48e006705a48bb",
+      "title": "Ask for help when you need it",
+      "description": "Use Bloom's AI tutor for questions, bounded research, and reviewable course drafts. AI requests use shared Goalmatic credits."
+    },
+    {
+      "id": "benefit-f31f0e5b840d467f",
+      "title": "Keep learning in your workspace",
+      "description": "Private courses, notes, attempts, and interests stay scoped to your active Goalmatic workspace."
+    }
+  ],
+  "howItWorks": [
+    {
+      "id": "step-340331dd28844174",
+      "title": "Choose a starting point",
+      "description": "Pick a Library course or bring a goal, note, or chosen web page into a new course draft."
+    },
+    {
+      "id": "step-455da4b2ac914336",
+      "title": "Work through short lessons",
+      "description": "Read, answer, write, speak, and use small interactive activities at your own pace."
+    },
+    {
+      "id": "step-87377524397747e8",
+      "title": "Review what you learned",
+      "description": "Return to lessons, inspect your attempts, and use tutor feedback or course review suggestions."
+    },
+    {
+      "id": "step-a596403a12364836",
+      "title": "Share only what you choose",
+      "description": "Optionally rate Library courses or use a private two-person check-in with someone you explicitly invite."
+    }
+  ],
+  "media": [
+    {
+      "id": "screenshot-41214023d30b4738",
+      "kind": "image",
+      "role": "hero",
+      "url": "https://firebasestorage.googleapis.com/v0/b/goalmatics-prod.firebasestorage.app/o/sites%2F31f39281917baa2923b0562541e49f34595f060a6a7b82a00fee84b4a5cfdad4%2Fapp-brand%2Flisting-screenshot%2F39e406a66345ef948393243cdc1b716e372344cb93fb05f0ee2d63d8abb58c9e%2Fscreenshot-1440x1000.png?alt=media&token=2f78b662-d208-44fd-a8e0-0c0d1836f9c3",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/png",
+      "alt": "Example Bloom Library with IELTS Academic and General Training courses",
+      "caption": "Example view: browse 14 courses across technical skills and language learning.",
+      "order": 0,
+      "theme": "mixed",
+      "device": "desktop"
+    },
+    {
+      "id": "screenshot-2114d4c9aacd7cdd",
+      "kind": "image",
+      "role": "gallery",
+      "url": "https://firebasestorage.googleapis.com/v0/b/goalmatics-prod.firebasestorage.app/o/sites%2F31f39281917baa2923b0562541e49f34595f060a6a7b82a00fee84b4a5cfdad4%2Fapp-brand%2Flisting-screenshot%2F9c485af188a1139a99c10777fa8a60a2fa81c5867c8a04f5a206caf3fd21a571%2Fscreenshot-1440x1000.png?alt=media&token=38581418-0351-416b-9247-822d7698e2d4",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/png",
+      "alt": "IELTS Academic course preview with level, formats and learning outcomes",
+      "caption": "Example view: know the level, practice formats and expectations before enrolling.",
+      "order": 1,
+      "theme": "mixed",
+      "device": "desktop"
+    },
+    {
+      "id": "screenshot-2eb997798cf49ec5",
+      "kind": "image",
+      "role": "gallery",
+      "url": "https://firebasestorage.googleapis.com/v0/b/goalmatics-prod.firebasestorage.app/o/sites%2F31f39281917baa2923b0562541e49f34595f060a6a7b82a00fee84b4a5cfdad4%2Fapp-brand%2Flisting-screenshot%2F6a73415d680daa5b56bac25b81296b873b0e70912d44823d92a1475775363de5%2Fscreenshot-1440x1000.png?alt=media&token=549c5e70-6afd-406d-98a2-0f9634cae745",
+      "width": 1440,
+      "height": 1000,
+      "mimeType": "image/png",
+      "alt": "English listening lesson with included AI narration, playback speed controls and a transcript",
+      "caption": "Example view: practise listening with included AI narration and free replay.",
+      "order": 2,
+      "theme": "mixed",
+      "device": "desktop"
+    }
+  ],
+  "prerequisites": [
+    "A Goalmatic account and an active workspace are required.",
+    "AI tutor, research, and course-drafting requests use shared Goalmatic credits.",
+    "IELTS courses are original self-reviewed practice, not official mock tests, band predictions, or certification.",
+    "Hausa, Igbo, Ibibio, and Yorùbá courses are foundation-level paths; advanced fluency is not promised.",
+    "Pair check-ins require an explicit invitation and are limited to two people."
+  ],
+  "faq": [
+    {
+      "id": "faq-e69be0de205344f2",
+      "question": "Who can see my courses?",
+      "answer": "Your courses, notes, attempts, and interests are private to your active Goalmatic workspace. Library ratings and pair check-ins are separate features that are shared only through their explicit actions."
+    },
+    {
+      "id": "faq-2f4114c9ec0d4afc",
+      "question": "What does the AI tutor do?",
+      "answer": "It can answer questions, use bounded web research you request, and propose course drafts for you to review. AI requests use shared Goalmatic credits, and a draft is not saved until you approve it."
+    },
+    {
+      "id": "faq-75d3f141930b4e48",
+      "question": "Is Bloom an official IELTS preparation or scoring service?",
+      "answer": "No. Bloom provides original Academic and General Training practice with self-review. It does not provide official mock tests, examiner scoring, band predictions, or certification."
+    },
+    {
+      "id": "faq-cb7af8f80a3546d6",
+      "question": "Which Nigerian languages are included?",
+      "answer": "Bloom includes foundation-level courses for Hausa, Igbo, Ibibio, and Yorùbá. The current courses do not claim intermediate or advanced fluency."
+    },
+    {
+      "id": "faq-61e628ad698e4c77",
+      "question": "Can I learn with another person?",
+      "answer": "You can optionally invite one person to a private two-person check-in and share the short update you review before sending. This does not share your private course, notes, attempts, or interests."
+    }
+  ],
+  "seo": {
+    "title": "Bloom",
+    "description": "Turn anything you want to learn into a small path you can follow.",
+    "image": {
+      "url": "https://firebasestorage.googleapis.com/v0/b/goalmatics-prod.firebasestorage.app/o/sites%2F31f39281917baa2923b0562541e49f34595f060a6a7b82a00fee84b4a5cfdad4%2Fapp-brand%2Fsocial%2F28a385377fff7029cd37346ef5c47def837e393e4c3440128dc3d6eef9facae6%2Fsocial-1200x630.png?alt=media&token=7ea95d3b-f024-4aac-83a9-a80a46855bf6",
+      "width": 1200,
+      "height": 630,
+      "mimeType": "image/png",
+      "alt": "Bloom. Big curiosity. Small steps. An open-book bloom symbol on a forest-green tile."
+    }
+  }
+}

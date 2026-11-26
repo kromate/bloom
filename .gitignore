@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.tgz
+
+# Local release records, QA evidence and internal planning stay on this machine
+.goalmatic/local/
+.audit/
+DESIGN-BRIEF.md
+docs/*
+!docs/BRAND.md
+!docs/LANGUAGE-CURRICULUM-PLAN.md
+!docs/TYPESCRIPT-MIGRATION.md
+!docs/research/
+docs/research/*
+!docs/research/LANGUAGE-SOURCE-REVIEW.md
+!docs/research/YORUBA-SOURCE-BANK.md

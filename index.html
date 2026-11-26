@@ -1,0 +1,1137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var signedIn = false
+        try { signedIn = window.localStorage.getItem('bloom:signed-in') === '1' } catch (error) { signedIn = false }
+        if (window.location.pathname !== '/' || signedIn) document.documentElement.classList.add('bloom-app-route')
+      })()
+    </script>
+    <style>html.bloom-app-route #landing{display:none}html:not(.bloom-app-route) #app{display:none}</style>
+    <title>Bloom: learn Yorùbá, Igbo, Hausa, Swahili, Ibibio and English</title>
+    <meta name="description" content="Short daily lessons in Yorùbá, Igbo, Hausa, Swahili, Ibibio and English. Listen, say it, spell it with the right marks and talk with characters. Free to start." />
+    <meta name="theme-color" content="#173F2B" />
+    <meta name="color-scheme" content="light" />
+    <meta name="application-name" content="Bloom" />
+    <link rel="canonical" href="https://bloom.goalmatic.io/" />
+    <link rel="preload" href="/brand/nunito-subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/brand/noto-sans-bloom.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Bloom" />
+    <meta property="og:url" content="https://bloom.goalmatic.io/" />
+    <meta property="og:title" content="Bloom: learn the languages you grew up around" />
+    <meta property="og:description" content="Short daily lessons in Yorùbá, Igbo, Hausa, Swahili, Ibibio and English. Listen, say it, spell it with the right marks and talk with people you’ll get to know." />
+    <meta property="og:image" content="https://bloom.goalmatic.io/brand/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bloom. Learn the languages you grew up around. Six characters say good morning in Yorùbá, Igbo, Hausa, Swahili, Ibibio and English." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bloom: learn the languages you grew up around" />
+    <meta name="twitter:description" content="Short daily lessons in Yorùbá, Igbo, Hausa, Swahili, Ibibio and English. Free to start." />
+    <meta name="twitter:image" content="https://bloom.goalmatic.io/brand/og-image.png" />
+    <meta name="twitter:image:alt" content="Bloom. Learn the languages you grew up around. Six characters say good morning in Yorùbá, Igbo, Hausa, Swahili, Ibibio and English." />
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://bloom.goalmatic.io/#website",
+            "url": "https://bloom.goalmatic.io/",
+            "name": "Bloom",
+            "description": "Short daily lessons in Yorùbá, Igbo, Hausa, Swahili, Ibibio and English.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "ItemList",
+            "name": "Bloom language courses",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "item": { "@type": "Course", "name": "Yorùbá", "description": "Greet elders and peers, introduce yourself and say thank you, then build to market talk and directions.", "inLanguage": "yo", "url": "https://bloom.goalmatic.io/signin?mode=signup&lang=yoruba", "isAccessibleForFree": true } },
+              { "@type": "ListItem", "position": 2, "item": { "@type": "Course", "name": "Igbo", "description": "Greetings, names and thanks with the letters ị, ọ, ụ and ṅ, then family, numbers and the market.", "inLanguage": "ig", "url": "https://bloom.goalmatic.io/signin?mode=signup&lang=igbo", "isAccessibleForFree": true } },
+              { "@type": "ListItem", "position": 3, "item": { "@type": "Course", "name": "Hausa", "description": "The greeting chain, names and the sounds ɓ, ɗ and ƙ, then family, numbers and prices.", "inLanguage": "ha", "url": "https://bloom.goalmatic.io/signin?mode=signup&lang=hausa", "isAccessibleForFree": true } },
+              { "@type": "ListItem", "position": 4, "item": { "@type": "Course", "name": "Swahili", "description": "Habari and Shikamoo, names and noun classes, then family, numbers and the market.", "inLanguage": "sw", "url": "https://bloom.goalmatic.io/signin?mode=signup&lang=swahili", "isAccessibleForFree": true } },
+              { "@type": "ListItem", "position": 5, "item": { "@type": "Course", "name": "Ibibio", "description": "Greetings, names and thanks in the language of Akwa Ibom.", "inLanguage": "ibb", "url": "https://bloom.goalmatic.io/signin?mode=signup&lang=ibibio", "isAccessibleForFree": true } },
+              { "@type": "ListItem", "position": 6, "item": { "@type": "Course", "name": "English", "description": "Clear, polite English for work, school and phone calls.", "inLanguage": "en", "url": "https://bloom.goalmatic.io/signin?mode=signup&lang=english", "isAccessibleForFree": true } }
+            ]
+          }
+        ]
+      }
+    </script>
+  <style id="bloom-landing-css">
+@font-face{font-family:Nunito;src:url('/brand/nunito-subset.woff2') format('woff2'),url('/brand/nunito-variable.ttf') format('truetype');font-style:normal;font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url('/brand/noto-sans-bloom.woff2') format('woff2');font-style:normal;font-weight:400 800;font-display:swap}
+/* Tokens: BRAND.md §13, unchanged (src/tokens.css carries the same block for the app) */
+:root{
+  /* ground and ink */
+  --paper:#FBFCF7;--surface:#FFFFFF;--sunken:#F2F6EC;--line:#DDE5DA;--line-strong:#84958A;
+  --ink:#20332B;--ink-2:#445A4E;--ink-3:#5A6B60;--ink-disabled:#66756B;--fill-disabled:#E4EAE0;
+  /* brand */
+  --forest:#246443;--forest-hover:#1D5438;--forest-deep:#173F2B;--forest-night:#0F2A1D;--forest-50:#ECF5E1;--forest-100:#DCEBCF;
+  --leaf:#C4ED89;--leaf-edge:#8FBD55;--on-deep:#FBFCF7;--on-deep-2:#C9DBC4;
+  --sun:#FFD45C;--sun-tint:#FFF4D1;--sun-ink:#6B4E00;--sun-edge:#D9A800;--ember:#E0611F;
+  /* meaning */
+  --success:#2A7A3F;--success-tint:#E4F5D6;--success-ink:#1F5C2B;
+  --danger:#A8321F;--danger-tint:#FFE7E0;--danger-ink:#9A2B1B;
+  --info-tint:#E3F3FC;--info-ink:#0F4F73;
+  --focus:#1E6FD0;--focus-on-dark:#9CCBFF;
+  /* type */
+  --font-display:Nunito,"Noto Sans",ui-rounded,system-ui,sans-serif;
+  --font-body:"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --t-display:clamp(2.125rem,1.4rem + 2.6vw,3.625rem);--t-h1:2.25rem;--t-h2:1.5rem;--t-h3:1.25rem;--t-word:1.875rem;
+  --t-body-lg:1.125rem;--t-body:1rem;--t-small:.875rem;--t-label:.8125rem;--t-legal:.75rem;
+  /* space */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;--s-10:128px;
+  --gutter:clamp(16px,4vw,40px);--page:1040px;--read:720px;--sidebar:232px;
+  /* shape */
+  --r-xs:8px;--r-sm:12px;--r-md:16px;--r-lg:24px;--r-xl:32px;--r-pill:999px;
+  /* elevation */
+  --edge-sm:0 3px 0;--edge:0 4px 0;--float:0 12px 32px rgb(15 42 29 / .18);
+  /* motion */
+  --dur-press:120ms;--dur-ui:200ms;--dur-swap:320ms;--dur-celebrate:600ms;
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);
+
+  /* legacy aliases: delete once nothing reads them */
+  --muted:var(--ink-3);--border:var(--line);--primary:var(--forest);
+  --sky:#C8E8FA;--coral:#FFB6A0;--lilac:#DCCFF8;
+  --dur-fast:var(--dur-press);--dur-base:var(--dur-ui);--dur-slow:var(--dur-swap);--ease-ui:var(--ease-out);--ease-spring:var(--ease-out);
+}
+
+/* language accents: set data-lang on any container */
+[data-lang="yoruba"]{--lang:#8A4A00;--lang-tint:#FFF3CF;--lang-edge:#EAD9A4;--lang-glow:#FFD45C}
+[data-lang="igbo"]{--lang:#3D6212;--lang-tint:#EDF6D3;--lang-edge:#CFDFA8;--lang-glow:#C9E86A}
+[data-lang="hausa"]{--lang:#0F5F86;--lang-tint:#E3F3FC;--lang-edge:#B9D9EA;--lang-glow:#8FD3F7}
+[data-lang="swahili"]{--lang:#9C3B22;--lang-tint:#FFE8DF;--lang-edge:#EFC6B8;--lang-glow:#FFB199}
+[data-lang="ibibio"]{--lang:#5B3D9E;--lang-tint:#EFE8FD;--lang-edge:#D0C3EE;--lang-glow:#C9B6FA}
+[data-lang="english"]{--lang:#9B2A5B;--lang-tint:#FCE8F0;--lang-edge:#EBC2D3;--lang-glow:#F7A8C6}
+/* --band for each language: copy the six rules from prototype/index.html */
+
+/* base */
+html{color-scheme:light}
+body{background:var(--paper);color:var(--ink);font:400 var(--t-body)/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance}p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:var(--r-xs)}
+.on-dark :focus-visible{outline-color:var(--focus-on-dark)}
+
+/* dark: phase 2 only, see section 3.4 */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0F1F17;--surface:#16291F;--sunken:#1D3528;--line:#2B4636;--line-strong:#5E7A68;
+  --ink:#EAF2E4;--ink-2:#B6C8B8;--ink-3:#93A897;--ink-disabled:#7C9082;--fill-disabled:#22392C;
+  --forest:#C4ED89;--forest-hover:#D0F39D;--forest-deep:#8FBD55;--forest-50:#1D3528;--forest-100:#2B4636;
+  --sun-tint:#3A2C0C;--sun-ink:#FFD45C;--success-tint:#1E3A1F;--success-ink:#B7E6A0;--danger-tint:#40201A;--danger-ink:#FFB4A6;
+  --info-tint:#10303F;--info-ink:#8FD3F7;--focus:#9CCBFF;
+}
+:root[data-theme="dark"] .btn{color:#12301F}
+:root[data-theme="dark"] [data-lang="yoruba"]{--lang:#FFD45C;--lang-tint:#3A2C0C;--lang-edge:#6B5318}
+:root[data-theme="dark"] [data-lang="igbo"]{--lang:#C9E86A;--lang-tint:#263512;--lang-edge:#4B6420}
+:root[data-theme="dark"] [data-lang="hausa"]{--lang:#8FD3F7;--lang-tint:#10303F;--lang-edge:#235A75}
+:root[data-theme="dark"] [data-lang="swahili"]{--lang:#FFB199;--lang-tint:#40211A;--lang-edge:#7A4031}
+:root[data-theme="dark"] [data-lang="ibibio"]{--lang:#C9B6FA;--lang-tint:#2B2248;--lang-edge:#55458C}
+:root[data-theme="dark"] [data-lang="english"]{--lang:#F7A8C6;--lang-tint:#3F1B2D;--lang-edge:#7A3556}
+/* the six --band rules (prototype/index.html) */
+[data-lang="yoruba"]{--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M7 11l5-6M29 5l5 6'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.55'%3E%3Ccircle cx='20' cy='11' r='1.8'/%3E%3Ccircle cx='42' cy='11' r='1.8'/%3E%3C/g%3E%3C/svg%3E")}
+[data-lang="igbo"]{--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cg fill='%23fff' fill-opacity='.55'%3E%3Ccircle cx='8' cy='11' r='1.8'/%3E%3Ccircle cx='18' cy='11' r='1.8'/%3E%3Ccircle cx='28' cy='11' r='1.8'/%3E%3Ccircle cx='40' cy='5' r='1.8'/%3E%3C/g%3E%3C/svg%3E")}
+[data-lang="hausa"]{--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M7 12V7a3.5 3.5 0 0 1 7 0M22 9h9M40 4v4'/%3E%3C/g%3E%3C/svg%3E")}
+[data-lang="swahili"]{--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 5h18M5 11h18'/%3E%3C/g%3E%3Ccircle cx='36' cy='8' r='2.2' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E")}
+[data-lang="ibibio"]{--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9q3-5 6 0t6 0M33 12l4-8 4 8'/%3E%3C/g%3E%3Ccircle cx='25' cy='11' r='1.8' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E")}
+[data-lang="english"]{--band:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 8h16M40 8v2l-2 3'/%3E%3C/g%3E%3Ccircle cx='30' cy='10' r='1.8' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E")}
+
+
+/* Landing frame. Sizes are fluid up to a 1760px layout; wider windows scale the whole page (see the zoom steps at the end). */
+html:not(.bloom-app-route) body{margin:0}
+#landing{--gut:clamp(16px,4vw,64px);--h2:clamp(29px,1.1rem + 3.2vw,72px);--lede:clamp(17px,.9rem + .55vw,23px);--body:clamp(16px,.9rem + .22vw,19px);--sec:clamp(72px,9vw,160px);--dot:clamp(48px,4.4vw,72px);background:var(--paper);color:var(--ink);font:400 var(--body)/1.55 var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+#landing *,#landing *::before,#landing *::after{box-sizing:border-box}
+#landing :where(h1,h2,h3,p,ul,ol,figure){margin:0;padding:0}
+#landing :where(ul,ol){list-style:none}
+#landing img{display:block;max-width:100%}
+#landing button{font:inherit}
+#landing .l-wrap{position:relative;width:min(100%,1760px);margin-inline:auto;padding-inline:var(--gut)}
+#landing .l-skip{position:absolute;left:16px;top:-80px;z-index:10;padding:12px 16px;border-radius:var(--r-sm);background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+#landing .l-skip:focus{top:12px}
+#landing .l-marks{position:absolute;inset:0;pointer-events:none;background-size:80px 40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cg fill='none' stroke='%23C4ED89' stroke-width='2.2' stroke-linecap='round' opacity='.1'%3E%3Cpath d='M26 14l8-8M26 26l8 8M45 10h10M45 30h10M66 15V9a4 4 0 0 1 8 0M64 31q3-5 6 0t6 0'/%3E%3C/g%3E%3Cg fill='%23C4ED89' opacity='.1'%3E%3Ccircle cx='10' cy='10' r='2.4'/%3E%3Ccircle cx='10' cy='30' r='2.4'/%3E%3C/g%3E%3C/svg%3E")}
+#landing .l-sec{position:relative;padding-block:var(--sec)}
+#landing .l-head{display:grid;gap:clamp(12px,1.4vw,20px);margin-bottom:clamp(32px,4.4vw,72px)}
+#landing .l-head h2,#landing .l-start h2{font-weight:900;font-size:var(--h2);line-height:1.04;letter-spacing:-.035em}
+#landing .l-head p{font-size:var(--lede);line-height:1.5;color:var(--ink-2);max-width:40rem}
+@media (min-width:1061px){#landing .l-head{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,4vw,72px);align-items:end}#landing .l-head p{padding-bottom:.35em}}
+#landing .l-arr{flex:none;width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-ui) var(--ease-out)}
+
+/* Buttons (BRAND §12) */
+#landing .l-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:12px 28px;border:0;border-radius:var(--r-md);background:var(--forest);color:#fff;font:800 18px/1.2 var(--font-display);text-decoration:none;cursor:pointer;box-shadow:var(--edge) var(--forest-deep);transition:transform var(--dur-press) var(--ease-out),box-shadow var(--dur-press) var(--ease-out),background-color var(--dur-ui) ease}
+#landing .l-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--forest-deep)}
+#landing .l-btn--leaf{background:var(--leaf);color:var(--forest-deep);box-shadow:var(--edge) var(--leaf-edge)}
+#landing .l-btn--leaf:active{box-shadow:0 1px 0 var(--leaf-edge)}
+#landing .l-btn--on-dark{background:transparent;color:var(--on-deep);box-shadow:inset 0 0 0 1.5px rgb(201 219 196 / .5)}
+#landing .l-btn--on-dark:active{transform:translateY(1px);box-shadow:inset 0 0 0 1.5px rgb(201 219 196 / .5)}
+#landing .l-btn--sm{min-height:44px;padding:8px 16px;font-size:15px;border-radius:var(--r-sm);box-shadow:0 3px 0 var(--forest-deep)}
+#landing .l-btn--leaf.l-btn--sm{box-shadow:0 3px 0 var(--leaf-edge)}
+@media (hover:hover) and (pointer:fine){#landing .l-btn:hover{background:var(--forest-hover)}#landing .l-btn--leaf:hover{background:#D0F39D}#landing .l-btn--on-dark:hover{background:rgb(255 255 255 / .08)}#landing .l-btn:hover .l-arr{transform:translateX(3px)}}
+
+/* Chips */
+#landing .l-chip{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px 11px;border-radius:var(--r-pill);background:var(--sunken);color:var(--ink-2);font-size:13px;font-weight:600;line-height:1.4;white-space:nowrap}
+#landing .l-chip::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
+#landing .l-chip--pending{background:var(--sun-tint);color:var(--sun-ink)}
+#landing .l-chip--pending::before{background:transparent;box-shadow:inset 0 0 0 2px currentColor}
+#landing .l-chip--ready{background:var(--success-tint);color:var(--success-ink)}
+#landing .l-chip--lang{background:rgb(255 255 255 / .8);color:var(--lang)}
+
+/* 1. Hero */
+#landing .l-hero{position:relative;background:var(--forest-deep);color:var(--on-deep);overflow:clip}
+#landing .l-nav{display:flex;align-items:center;gap:28px;padding-block:18px}
+#landing .l-brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--on-deep);font:900 26px/1 var(--font-display);letter-spacing:-.03em;text-decoration:none}
+#landing .l-brand svg{width:36px;height:36px;fill:var(--leaf)}
+#landing .l-nav__links{display:flex;gap:4px;margin-right:auto}
+#landing .l-nav__links a,#landing .l-nav__signin{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-sm);color:var(--on-deep-2);font-weight:600;font-size:17px;text-decoration:none;transition:background-color var(--dur-ui) ease,color var(--dur-ui) ease}
+#landing .l-nav__signin{color:var(--leaf);font-weight:700}
+@media (hover:hover){#landing .l-nav__links a:hover,#landing .l-nav__signin:hover{background:rgb(255 255 255 / .08);color:var(--on-deep)}}
+#landing .l-nav__actions{display:flex;align-items:center;gap:8px}
+#landing .l-hero__grid{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(24px,3.6vw,64px);align-items:center;padding-block:clamp(24px,3.4vw,64px) clamp(24px,2.6vw,44px)}
+#landing .l-hero h1{font-weight:900;font-size:clamp(44px,5.2vw,92px);line-height:1.03;letter-spacing:-.035em}
+#landing .l-line{display:block;overflow:hidden;padding-block:.08em;margin-block:-.08em}
+#landing .l-line>span{display:block;animation:l-up .9s var(--ease-out) both}
+#landing .l-line+.l-line>span{animation-delay:.11s}
+#landing .l-lede{margin-top:clamp(20px,2vw,32px);max-width:37rem;color:var(--on-deep-2);font-size:var(--lede);line-height:1.5;animation:l-rise .7s var(--ease-out) .28s both}
+#landing .l-lede b{color:var(--on-deep);font-weight:700}
+#landing .l-hero__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,2.4vw,40px);animation:l-rise .7s var(--ease-out) .36s both}
+#landing .l-hero__note{margin-top:20px;color:var(--on-deep-2);font-size:15px;animation:l-rise .7s var(--ease-out) .44s both}
+
+#landing .l-hello{position:relative;display:grid;justify-items:center;animation:l-pop .8s var(--ease-out) .18s both}
+#landing .l-hello__slides{display:grid;width:100%;justify-items:center}
+#landing .l-hello__slide{grid-area:1/1;display:grid;justify-items:center;align-content:start;width:100%;visibility:hidden;transition:visibility 0s linear var(--dur-swap)}
+#landing .l-hello__slide.is-on{visibility:visible;transition-delay:0s}
+#landing .l-hello__fig{position:relative;width:min(100%,clamp(250px,30vw,500px));aspect-ratio:1}
+#landing .l-hello__disc{position:absolute;inset:0;border-radius:50%;background:var(--lang-glow);opacity:0;transform:scale(.94);transition:opacity var(--dur-swap) ease,transform .5s var(--ease-out)}
+#landing .l-hello__rise{position:absolute;left:13%;top:13%;width:74%;opacity:0;transform:translateY(7%);transition:opacity var(--dur-swap) var(--ease-out),transform .5s var(--ease-out)}
+#landing .l-hello__face{width:100%;height:auto;aspect-ratio:1}
+#landing .l-hello__slide.is-on .l-hello__disc,#landing .l-hello__slide.is-on .l-hello__rise{opacity:1;transform:none}
+html.js #landing .l-hello__slide.is-on .l-hello__face{animation:l-bob 5.2s ease-in-out infinite}
+#landing .l-hello__card{position:relative;display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:16px;align-items:center;width:min(100%,520px);margin-top:-9%;padding:18px 20px 16px 18px;border-radius:var(--r-lg);background:var(--surface);color:var(--ink);box-shadow:var(--edge) rgb(15 42 29 / .45);opacity:0;transform:translateY(14px);transition:opacity var(--dur-swap) var(--ease-out) 60ms,transform .5s var(--ease-out) 60ms}
+#landing .l-hello__slide.is-on .l-hello__card{opacity:1;transform:none}
+#landing .l-hello__card :focus-visible{outline-color:var(--focus)}
+#landing .l-hello__play{position:relative;grid-row:1/3;display:grid;place-items:center;width:60px;height:60px;border:0;border-radius:var(--r-md);background:var(--lang);color:#fff;cursor:pointer;box-shadow:0 3px 0 rgb(0 0 0 / .28);transition:transform var(--dur-press) var(--ease-out),box-shadow var(--dur-press) var(--ease-out)}
+#landing .l-hello__play:active{transform:translateY(2px);box-shadow:0 1px 0 rgb(0 0 0 / .28)}
+#landing .l-hello__play svg{width:26px;height:26px;fill:currentColor;margin-left:3px}
+#landing .l-hello__play::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px var(--lang);opacity:0;pointer-events:none}
+#landing .l-hello__play.is-playing::after{animation:l-ring 1s var(--ease-out) infinite}
+#landing .l-hello__play[disabled]{background:var(--fill-disabled);color:var(--ink-disabled);box-shadow:none;cursor:default}
+#landing .l-hello__word{font:900 clamp(28px,1.25rem + 1.5vw,44px)/1.2 var(--font-display);letter-spacing:-.02em;color:var(--lang);text-wrap:balance}
+#landing .l-hello__gloss{font-size:16px;line-height:1.35;color:var(--ink-2)}
+#landing .l-hello__meta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;padding:8px 8px 8px 12px;border-radius:var(--r-sm);background:var(--sunken);font-size:15px;color:var(--ink-2)}
+#landing .l-hello__meta b{color:var(--ink);font-weight:700}
+#landing .l-hello__meta .l-chip{margin-left:auto;background:var(--surface)}
+
+#landing .l-rail{padding-bottom:clamp(24px,2.6vw,40px)}
+#landing .l-rail__tabs{display:flex;gap:8px}
+#landing .l-rail [role=tab]{position:relative;flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:52px;padding:0 12px;border:0;border-radius:var(--r-md);background:rgb(255 255 255 / .07);color:var(--on-deep-2);font:800 17px/1 var(--font-display);cursor:pointer;overflow:hidden;transition:background-color var(--dur-ui) ease,color var(--dur-ui) ease}
+#landing .l-rail [role=tab]::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--lang-glow)}
+#landing .l-rail [role=tab][aria-selected=true]{background:var(--surface);color:var(--lang)}
+#landing .l-rail [role=tab][aria-selected=true]::before{background:var(--lang)}
+#landing .l-rail [role=tab]::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--lang);transform:scaleX(0);transform-origin:0 50%}
+#landing .l-rail.is-auto [role=tab][aria-selected=true]::after{animation:l-fill 3.6s linear both}
+@media (hover:hover){#landing .l-rail [role=tab]:not([aria-selected=true]):hover{background:rgb(255 255 255 / .14);color:var(--on-deep)}}
+html:not(.js) #landing .l-rail,html:not(.js) #landing .l-wtabs,html:not(.js) #landing .l-pause{display:none}
+#landing .l-week__nojs{display:none}
+html:not(.js) #landing .l-week__nojs{display:block;margin-top:24px;color:var(--ink-2)}
+
+/* The greeting band: all six, always moving */
+#landing .l-band{position:relative;display:flex;align-items:center;background:var(--forest-night);padding-block:clamp(12px,1.6vw,26px)}
+#landing .l-band__view{flex:1 1 0;min-width:0;overflow:hidden}
+#landing .l-band__track{display:flex;flex-wrap:wrap;justify-content:center}
+#landing .l-band ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+#landing .l-band li{display:flex;align-items:center;font:900 clamp(30px,4.6vw,80px)/1.35 var(--font-display);letter-spacing:-.03em;color:var(--lang-glow);white-space:nowrap}
+#landing .l-band li::after{content:"";flex:none;width:.2em;height:.2em;margin-inline:.45em;border-radius:50%;background:var(--forest)}
+#landing .l-band ul+ul{display:none}
+html:not(.js) #landing .l-band{padding-inline:var(--gut)}
+html.js #landing .l-band__track{flex-wrap:nowrap;justify-content:flex-start;width:max-content;animation:l-run 54s linear infinite}
+html.js #landing .l-band ul{flex:none;flex-wrap:nowrap}
+html.js #landing .l-band ul+ul{display:flex}
+#landing.is-paused .l-band__track,#landing.is-paused .l-hello__face{animation-play-state:paused!important}
+#landing .l-pause{flex:none;display:grid;place-items:center;width:48px;height:48px;margin-inline:clamp(10px,1.4vw,20px) var(--gut);border:0;border-radius:50%;background:var(--forest);color:var(--on-deep);cursor:pointer;transition:background-color var(--dur-ui) ease,transform var(--dur-press) var(--ease-out)}
+#landing .l-pause:active{transform:scale(.96)}
+#landing .l-pause svg{width:20px;height:20px;fill:currentColor}
+#landing .l-pause .l-i-play,#landing .l-pause[aria-pressed=true] .l-i-pause{display:none}
+#landing .l-pause[aria-pressed=true] .l-i-play{display:block}
+
+/* 2. Languages: six tiles of one cloth */
+#landing .l-langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1vw,16px)}
+#landing .l-langs>li{display:grid}
+#landing .l-lang{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:clamp(320px,25vw,430px);padding:48px clamp(20px,2.2vw,36px) clamp(22px,2.2vw,34px);border-radius:var(--r-xl);background:var(--lang-tint);color:var(--ink);text-decoration:none;overflow:hidden;box-shadow:inset 0 0 0 1px var(--lang-edge),var(--edge) var(--lang-edge);transition:transform var(--dur-press) var(--ease-out),box-shadow var(--dur-press) var(--ease-out)}
+#landing .l-lang:active{transform:translateY(3px);box-shadow:inset 0 0 0 1px var(--lang-edge),0 1px 0 var(--lang-edge)}
+#landing .l-lang::before,#landing .l-rrow::before{content:"";position:absolute;inset:0 0 auto 0;height:16px;background-color:var(--lang);background-image:var(--band);background-size:48px 16px}
+#landing .l-lang:focus-visible{outline-offset:-6px;border-radius:var(--r-xl)}
+#landing .l-lang__name{font:900 clamp(30px,1.2rem + 1.7vw,50px)/1.1 var(--font-display);letter-spacing:-.03em;color:var(--lang)}
+#landing .l-lang__where{margin-top:6px;max-width:58%;font-size:15px;line-height:1.4;color:var(--ink-2)}
+#landing .l-lang__say{display:grid;gap:2px;margin-top:auto;padding-top:20px;max-width:58%}
+#landing .l-lang__hello{font:800 clamp(21px,1rem + .8vw,30px)/1.25 var(--font-display);letter-spacing:-.01em;color:var(--ink)}
+#landing .l-lang__gloss{font-size:15px;color:var(--ink-2)}
+#landing .l-lang__meta{display:flex;flex-wrap:wrap;gap:6px;max-width:58%;margin-top:14px}
+#landing .l-lang__go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font:800 17px/1.2 var(--font-display);color:var(--lang)}
+#landing .l-lang__disc{position:absolute;right:-3%;bottom:-13%;width:44%;aspect-ratio:1;border-radius:50%;background:var(--lang-edge);transition:transform .45s var(--ease-out)}
+#landing .l-lang__disc img{position:absolute;left:11%;top:9%;width:78%;height:auto;transition:transform .45s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){#landing .l-lang:hover .l-arr{transform:translateX(5px)}#landing .l-lang:hover .l-lang__disc{transform:scale(1.05)}#landing .l-lang:hover .l-lang__disc img{transform:translateY(-5%)}}
+
+/* 3. A week: the field takes the colour of the language you pick */
+#landing .l-week{background:var(--sunken);overflow:hidden}
+#landing .l-week__bg{position:absolute;inset:0;background:var(--lang-tint);opacity:0;transition:opacity .45s ease}
+#landing .l-week__bg.is-on{opacity:1}
+#landing .l-board{padding:clamp(16px,2.8vw,48px);border-radius:var(--r-xl);background:var(--surface)}
+#landing .l-wtabs{display:flex;gap:8px}
+#landing .l-wtabs [role=tab]{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:52px;padding:0 12px;border:0;border-radius:var(--r-md);background:var(--sunken);color:var(--ink-2);font:800 17px/1.2 var(--font-display);cursor:pointer;transition:background-color var(--dur-ui) ease,color var(--dur-ui) ease,box-shadow var(--dur-ui) ease}
+#landing .l-wtabs [role=tab]::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--lang)}
+#landing .l-wtabs [role=tab][aria-selected=true]{background:var(--lang);color:#fff}
+#landing .l-wtabs [role=tab][aria-selected=true]::before{background:#fff}
+@media (hover:hover){#landing .l-wtabs [role=tab]:not([aria-selected=true]):hover{background:var(--forest-50);color:var(--ink)}}
+#landing .l-wpanel{margin-top:clamp(24px,3vw,48px)}
+#landing .l-wpanel[hidden]{display:none}
+#landing .l-wpanel__out{max-width:54rem;font-size:clamp(18px,1rem + .65vw,27px);line-height:1.4;color:var(--ink);text-wrap:pretty}
+#landing .l-wpanel__out b{font-family:var(--font-display);font-weight:900;color:var(--lang)}
+#landing .l-path{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:clamp(28px,3.4vw,56px)}
+#landing .l-path::before{content:"";position:absolute;top:calc(var(--dot) / 2 - 2px);left:calc((100% - 72px) / 14);right:calc((100% - 72px) / 14);height:4px;border-radius:2px;background:var(--lang-edge);transform-origin:0 50%}
+#landing .l-path li{position:relative;display:grid;grid-template-rows:auto auto 1fr;justify-items:center;align-content:start;gap:4px;text-align:center}
+#landing .l-dot{position:relative;display:grid;place-items:center;width:var(--dot);height:var(--dot);margin-bottom:10px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 3px var(--lang);color:var(--lang);font:900 clamp(18px,1.7vw,28px)/1 var(--font-display);font-variant-numeric:tabular-nums}
+#landing .l-dot svg{width:40%;height:40%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#landing .l-dot--face{background:var(--lang-glow);box-shadow:inset 0 0 0 3px var(--lang)}
+#landing .l-dot--face img{position:absolute;left:10%;top:12%;width:80%;height:80%;clip-path:circle(56% at 50% 44%)}
+#landing .l-dot--face::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 4px var(--lang);opacity:0}
+#landing .l-path__meta{font-size:14px;font-weight:600;color:var(--ink-3)}
+#landing .l-path__title{font:800 clamp(16px,.85rem + .35vw,20px)/1.3 var(--font-display);color:var(--ink);text-wrap:balance}
+#landing .l-path li:last-child .l-path__title{color:var(--lang)}
+#landing .l-next{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:10px;align-items:stretch;margin-top:clamp(28px,3vw,48px)}
+#landing .l-next li.l-next__h{align-self:center;padding:0 12px 0 0;background:none}
+#landing .l-next h3{font:800 18px/1.25 var(--font-display);color:var(--ink)}
+#landing .l-next li{display:grid;gap:2px;padding:14px 18px;border-radius:var(--r-md);background:var(--lang-tint)}
+#landing .l-next b{font:800 14px/1.3 var(--font-display);color:var(--lang)}
+#landing .l-next span{font:800 17px/1.3 var(--font-display);color:var(--ink)}
+#landing .l-next .l-next__wait{grid-column:2/-1}
+#landing .l-next .l-next__wait span{font:400 16px/1.5 var(--font-body);color:var(--ink-2)}
+#landing .l-week__foot{margin-top:clamp(20px,2vw,32px);font-size:15px;color:var(--ink-3)}
+#landing .l-board.is-play .l-path::before{animation:l-draw 1s var(--ease-in-out) both}
+#landing .l-board.is-play .l-path li{animation:l-pop .55s var(--ease-out) both}
+#landing .l-board.is-play .l-path li:nth-child(2){animation-delay:.09s}
+#landing .l-board.is-play .l-path li:nth-child(3){animation-delay:.18s}
+#landing .l-board.is-play .l-path li:nth-child(4){animation-delay:.27s}
+#landing .l-board.is-play .l-path li:nth-child(5){animation-delay:.36s}
+#landing .l-board.is-play .l-path li:nth-child(6){animation-delay:.45s}
+#landing .l-board.is-play .l-path li:nth-child(7){animation-delay:.54s}
+#landing .l-board.is-play .l-dot--face::after{animation:l-ring 1s var(--ease-out) 1.05s 2}
+#landing .l-board.is-play .l-wpanel__out,#landing .l-board.is-play .l-next{animation:l-fade .4s ease both}
+
+/* 4. Practice: three tiles that grow */
+#landing .l-steps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto;column-gap:clamp(10px,1vw,16px)}
+#landing .l-step{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:20px}
+#landing .l-step:nth-child(1){grid-column:1/4}
+#landing .l-step:nth-child(2){grid-column:4/8}
+#landing .l-step:nth-child(3){grid-column:8/13}
+#landing .l-tile{align-self:end;display:grid;align-items:center;padding:clamp(24px,2.6vw,44px);border-radius:var(--r-xl);background:var(--lang-tint);overflow:hidden}
+#landing .l-step:nth-child(1) .l-tile{min-height:clamp(280px,25vw,400px)}
+#landing .l-step:nth-child(2) .l-tile{min-height:clamp(380px,33vw,520px)}
+#landing .l-step:nth-child(3) .l-tile{min-height:clamp(480px,41vw,640px)}
+#landing .l-step h3{font:900 clamp(22px,1rem + .9vw,32px)/1.2 var(--font-display);letter-spacing:-.02em}
+#landing .l-step figcaption p{margin-top:8px;color:var(--ink-2);max-width:32rem}
+#landing .l-frag{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+#landing .l-frag__word{font:900 clamp(34px,1.4rem + 1.6vw,52px)/1.2 var(--font-display);letter-spacing:-.02em;color:var(--lang)}
+#landing .l-frag__gloss{margin-top:-12px;font-size:17px;color:var(--ink-2)}
+#landing .l-play{position:relative;display:grid;place-items:center;width:72px;height:72px;border-radius:var(--r-lg);background:var(--lang);color:#fff;box-shadow:0 4px 0 rgb(0 0 0 / .28)}
+#landing .l-play svg{width:30px;height:30px;margin-left:4px;fill:currentColor}
+#landing .l-play::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px var(--lang);opacity:0}
+#landing .is-play .l-play--big::after{animation:l-ring 1.2s var(--ease-out) .5s 3}
+#landing .l-play--sm{width:44px;height:44px;border-radius:var(--r-sm);box-shadow:0 3px 0 rgb(0 0 0 / .28)}
+#landing .l-play--sm svg{width:18px;height:18px;margin-left:2px}
+#landing .l-play--you{background:var(--danger)}
+#landing .l-cmp{display:grid;gap:16px;align-self:stretch;margin-top:4px;padding:18px;border-radius:var(--r-lg);background:var(--surface)}
+#landing .l-cmp__row{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:14px}
+#landing .l-cmp__lane{position:relative;display:grid;gap:4px;overflow:hidden}
+#landing .l-cmp__label{font-size:14px;font-weight:600;color:var(--ink-3)}
+#landing .l-cmp{--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28'%3E%3Cpath d='M2 11v6M8 7v14M14 3v22M20 9v10M26 5v18M32 10v8M38 6v16M44 2v24M50 8v12M56 11v6M62 6v16M68 4v20M74 9v10M80 12v4M86 7v14M92 3v22M98 9v10M104 6v16M110 10v8M116 12v4' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+#landing .l-wave{height:32px;background:var(--lang);-webkit-mask:var(--wave) 0 0/auto 100% repeat-x;mask:var(--wave) 0 0/auto 100% repeat-x}
+#landing .l-wave--you{width:68%;background:var(--danger)}
+#landing .l-cmp__lane::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:32px;background:var(--surface);opacity:0;transform-origin:100% 50%}
+#landing .is-play .l-cmp__lane::after{animation:l-wipe 1.5s linear .5s both}
+#landing .is-play .l-cmp__row+.l-cmp__row .l-cmp__lane::after{animation-delay:2.1s}
+#landing .l-rec{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px;border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:800 16px/1.2 var(--font-display);box-shadow:inset 0 0 0 1.5px var(--line),0 3px 0 var(--line)}
+#landing .l-rec svg{width:20px;height:20px;fill:none;stroke:var(--danger);stroke-width:2;stroke-linecap:round}
+#landing .l-field{display:flex;align-items:center;align-self:stretch;min-height:68px;padding:8px 20px;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 2px var(--forest);font:800 clamp(26px,1.2rem + .9vw,36px)/1.2 var(--font-display);color:var(--ink)}
+#landing .l-caret{display:inline-block;width:3px;height:1.1em;margin-left:4px;border-radius:2px;background:var(--forest)}
+#landing .is-play .l-caret{animation:l-blink 1.1s steps(1) 8}
+#landing .l-keys{display:grid;gap:12px;align-self:stretch;margin-top:8px}
+#landing .l-keys__row{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:8px}
+#landing .l-keys__name{font-size:14px;font-weight:700;color:var(--lang)}
+#landing .l-keys__set{display:flex;flex-wrap:wrap;gap:8px}
+#landing .l-key{display:grid;place-items:center;width:clamp(44px,3.6vw,56px);height:clamp(44px,3.6vw,56px);border-radius:var(--r-xs);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line),0 3px 0 var(--line);color:var(--ink);font:800 clamp(20px,1.6vw,26px)/1.2 var(--font-display)}
+#landing .is-play .l-key--a,#landing .is-play .l-key--b,#landing .is-play .l-key--c{animation:l-tap 3.6s var(--ease-out) .6s 2}
+#landing .is-play .l-key--b{animation-delay:1.4s}
+#landing .is-play .l-key--c{animation-delay:2.2s}
+#landing .l-kinds{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px clamp(24px,4vw,72px);align-items:start;margin-top:clamp(48px,6vw,104px)}
+#landing .l-kinds__lead{font:900 clamp(24px,1.1rem + 1vw,36px)/1.14 var(--font-display);letter-spacing:-.025em;text-wrap:balance}
+#landing .l-kinds ul{display:flex;flex-wrap:wrap;gap:10px}
+#landing .l-kinds li{padding:12px 20px;border-radius:var(--r-md);background:var(--sunken);font:800 clamp(16px,.9rem + .3vw,20px)/1.25 var(--font-display);color:var(--ink)}
+
+/* 5. People */
+#landing .l-people{background:var(--forest-deep);color:var(--on-deep);overflow:hidden}
+#landing .l-people__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px clamp(24px,3vw,56px);align-items:start}
+#landing .l-people .l-head{grid-column:1/-1;margin:0 0 clamp(8px,1.6vw,32px)}
+#landing .l-people .l-head p{color:var(--on-deep-2)}
+#landing .l-cast{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(28px,3vw,48px) 16px}
+#landing .l-cast li{display:grid;justify-items:start;align-content:start}
+#landing .l-cast__disc{position:relative;width:clamp(96px,10vw,172px);aspect-ratio:1;border-radius:50%;background:var(--lang-glow);overflow:hidden}
+#landing .l-cast__disc img{position:absolute;left:6%;top:10%;width:88%;height:auto;transition:transform .45s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){#landing .l-cast li:hover img{transform:translateY(-4%)}}
+#landing .l-cast__pip .l-cast__disc{background:var(--leaf)}
+#landing .l-cast__say{position:relative;margin:-16px 0 0 28%;padding:6px 12px;border-radius:4px 14px 14px 14px;background:var(--surface);color:var(--lang);font:800 15px/1.3 var(--font-display);white-space:nowrap}
+#landing .l-cast b{display:block;margin-top:10px;font:800 clamp(17px,.95rem + .3vw,21px)/1.25 var(--font-display);color:var(--on-deep)}
+#landing .l-cast__role{display:block;margin-top:2px;font-size:15px;line-height:1.4;color:var(--on-deep-2)}
+
+/* 6. Pace */
+#landing .l-pacef{background:var(--forest-50)}
+#landing .l-pace{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1vw,16px)}
+#landing .l-pband{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;padding:clamp(24px,2.6vw,44px);border-radius:var(--r-xl);background:var(--forest);color:var(--on-deep)}
+#landing .l-pband h3{margin:0;color:#fff;font:900 clamp(24px,1rem + 1vw,36px)/1.15 var(--font-display);letter-spacing:-.02em}
+#landing .l-pband p{margin:8px 0 0;max-width:52ch;color:var(--on-deep)}
+#landing .l-pband .l-btn{flex:0 0 auto}
+@media (max-width:640px){#landing .l-pband .l-btn{flex:1 1 100%}}
+#landing .l-ptile{display:flex;flex-direction:column;padding:clamp(24px,2.6vw,44px);border-radius:var(--r-xl);background:var(--surface)}
+#landing .l-ptile:nth-child(1),#landing .l-ptile:nth-child(4){grid-column:span 7}
+#landing .l-ptile:nth-child(2),#landing .l-ptile:nth-child(3){grid-column:span 5}
+#landing .l-ptile h3{font:900 clamp(26px,1.1rem + 1.2vw,40px)/1.12 var(--font-display);letter-spacing:-.025em}
+#landing .l-ptile>p{margin-top:10px;color:var(--ink-2);max-width:36rem}
+#landing .l-pfig{display:grid;gap:12px;margin-top:auto;padding-top:28px}
+#landing .l-goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#landing .l-goal{display:grid;gap:2px;padding:14px 16px;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line),0 3px 0 var(--line)}
+#landing .l-goal b{font:800 clamp(20px,1rem + .6vw,28px)/1.2 var(--font-display);font-variant-numeric:tabular-nums}
+#landing .l-goal span{font-size:14px;font-weight:600;color:var(--ink-2)}
+#landing .l-goal--on{background:var(--forest-50);box-shadow:inset 0 0 0 2px var(--forest),0 3px 0 var(--forest)}
+#landing .l-days{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#landing .l-days i{display:grid;place-items:center;flex:none;width:clamp(34px,3vw,44px);height:clamp(34px,3vw,44px);border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 2px var(--line-strong)}
+#landing .l-days svg{width:56%;height:56%;fill:none;stroke:#fff;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+#landing .l-days .l-days__done{background:var(--forest);box-shadow:none}
+#landing .l-days .l-days__rest{background:transparent;box-shadow:none;border:2px dashed var(--line-strong)}
+#landing .l-days .l-days__today{background:var(--sun);box-shadow:0 3px 0 var(--sun-edge)}
+#landing .l-days__cap{flex-basis:100%;font-size:15px;font-weight:700;color:var(--sun-ink)}
+#landing .is-play .l-days i{animation:l-pop .45s var(--ease-out) both}
+#landing .is-play .l-days i:nth-child(2){animation-delay:.1s}
+#landing .is-play .l-days i:nth-child(3){animation-delay:.2s}
+#landing .is-play .l-days i:nth-child(4){animation-delay:.3s}
+#landing .is-play .l-days i:nth-child(5){animation-delay:.4s}
+#landing .is-play .l-days i:nth-child(6){animation-delay:.5s}
+#landing .is-play .l-days i:nth-child(7){animation-delay:.6s}
+#landing .l-ask{display:grid;gap:12px;padding:20px;border-radius:var(--r-lg);background:var(--lang-tint)}
+#landing .l-ask__q{font:800 19px/1.3 var(--font-display)}
+#landing .l-ask__row{display:flex;flex-wrap:wrap;gap:8px}
+#landing .l-fbtn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:var(--r-sm);background:var(--surface);color:var(--ink);font:800 16px/1.2 var(--font-display);box-shadow:inset 0 0 0 1.5px var(--line),0 3px 0 var(--line)}
+#landing .l-fbtn--off{background:var(--fill-disabled);color:var(--ink-disabled);box-shadow:none}
+#landing .is-play .l-fbtn--tap{animation:l-tap 2.4s var(--ease-out) .7s 1}
+#landing .l-ask__a{display:grid;gap:2px;padding:14px 16px;border-radius:var(--r-md);background:var(--surface)}
+#landing .is-play .l-ask__a{animation:l-rise .5s var(--ease-out) 1.1s both}
+#landing .l-ask__a span{font-size:15px;color:var(--ink-2)}
+#landing .l-ask__a b{font:900 28px/1.2 var(--font-display);color:var(--lang)}
+#landing .l-opts{display:grid;gap:8px}
+#landing .l-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line),0 3px 0 var(--line)}
+#landing .l-opt b{display:block;font:800 18px/1.25 var(--font-display)}
+#landing .l-opt b+span{font-size:15px;color:var(--ink-2)}
+#landing .l-opt--on{background:var(--forest-50);box-shadow:inset 0 0 0 2px var(--forest),0 3px 0 var(--forest)}
+#landing .l-tick{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--forest)}
+#landing .l-tick svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#landing .l-optnote{padding:12px 18px;border-radius:var(--r-md);background:var(--lang-tint);font-size:16px;color:var(--ink)}
+#landing .l-optnote b{font-family:var(--font-display);font-weight:800;color:var(--lang)}
+#landing .is-play .l-optnote{animation:l-rise .5s var(--ease-out) .8s both}
+
+/* 7. What's ready */
+#landing .l-ready{display:grid;gap:clamp(10px,1vw,16px)}
+#landing .l-ready__lead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:20px clamp(24px,3vw,56px);padding:clamp(24px,2.8vw,48px);border-radius:var(--r-xl);background:var(--forest);color:#DCEBD3}
+#landing .l-ready__lead p{font-size:clamp(17px,.9rem + .4vw,21px);line-height:1.5}
+#landing .l-ready__lead b{color:#fff;font-weight:700}
+#landing .l-rrows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1vw,16px)}
+#landing .l-rrow{position:relative;display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:8px 24px;align-items:center;padding:30px clamp(18px,2vw,32px) 16px;border-radius:var(--r-lg);background:var(--lang-tint);overflow:hidden}
+#landing .l-rrow h3{font:900 clamp(22px,1rem + .9vw,32px)/1.2 var(--font-display);letter-spacing:-.02em;color:var(--lang)}
+#landing .l-rrow__chips{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
+#landing .l-meter{position:relative;height:12px;--d:radial-gradient(circle closest-side,currentColor 92%,transparent)}
+#landing .l-meter i{position:absolute;inset:0;color:var(--lang-edge);background:var(--d) 0 0/calc(100% / 36) 100%}
+#landing .l-meter i+i{right:auto;width:calc(100% / 36 * var(--w,4));color:var(--lang);background-size:calc(100% / var(--w,4)) 100%}
+#landing .is-play .l-meter i+i{animation:l-fade .5s ease .35s both}
+#landing .l-meter__cap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* 8. Closing band and footer */
+#landing .l-start{position:relative;padding-block:var(--sec);background:var(--forest-deep);color:var(--on-deep);overflow:hidden}
+#landing .l-start__grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,3vw,56px);align-items:center}
+#landing .l-start__copy{grid-column:1/7}
+#landing .l-start__sub{margin-top:clamp(14px,1.5vw,24px);max-width:32rem;color:var(--on-deep-2);font-size:var(--lede);line-height:1.5}
+#landing .l-start__signin{margin-top:12px;color:var(--on-deep-2);font-size:18px}
+#landing .l-start__signin a{display:inline-block;padding:12px 4px;color:var(--leaf);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+#landing .l-pick{grid-column:7/13;padding:clamp(18px,2.2vw,36px);border-radius:var(--r-xl);background:var(--surface);color:var(--ink)}
+#landing .l-pick :focus-visible{outline-color:var(--focus)}
+#landing .l-pick h3{margin-bottom:18px;font:900 clamp(20px,1rem + .6vw,28px)/1.25 var(--font-display)}
+#landing .l-pick ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#landing .l-lcard{display:flex;align-items:center;gap:14px;min-height:84px;padding:12px 16px;border-radius:var(--r-md);background:var(--lang-tint);color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 1px var(--lang-edge),var(--edge) var(--lang-edge);transition:transform var(--dur-press) var(--ease-out),box-shadow var(--dur-press) var(--ease-out),background-color var(--dur-ui) ease}
+#landing .l-lcard:active{transform:translateY(3px);box-shadow:inset 0 0 0 1px var(--lang-edge),0 1px 0 var(--lang-edge)}
+#landing .l-lcard .l-arr{margin-left:auto;color:var(--lang)}
+@media (hover:hover) and (pointer:fine){#landing .l-lcard:hover{background:color-mix(in srgb,var(--lang-tint) 86%,var(--lang-glow))}#landing .l-lcard:hover .l-arr{transform:translateX(4px)}}
+#landing .l-badge{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:var(--r-sm);background:var(--lang);color:#fff;font:900 18px/1 var(--font-display)}
+#landing .l-lcard b{display:block;font:800 clamp(18px,1rem + .3vw,22px)/1.2 var(--font-display)}
+#landing .l-lcard b+span{display:block;margin-top:2px;font-size:15px;line-height:1.3;color:var(--ink-2)}
+#landing .l-foot{position:relative;background:var(--forest-night);color:var(--on-deep-2);overflow:hidden}
+#landing .l-foot__inner{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding-block:28px}
+#landing .l-foot__links{display:flex;gap:4px}
+#landing .l-foot__links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r-sm);color:var(--on-deep-2);font-weight:600;text-decoration:none;transition:background-color var(--dur-ui) ease,color var(--dur-ui) ease}
+@media (hover:hover){#landing .l-foot__links a:hover{background:rgb(255 255 255 / .08);color:var(--on-deep)}}
+#landing .l-foot__legal{margin-left:auto;font-size:15px}
+#landing .l-foot__word{display:flex;align-items:center;gap:.14em;margin-bottom:-.13em;font:900 clamp(96px,21vw,380px)/.86 var(--font-display);letter-spacing:-.05em;color:var(--forest-deep);white-space:nowrap;user-select:none}
+#landing .l-foot__word svg{flex:none;width:.74em;height:.74em;fill:var(--forest)}
+
+/* Motion. Everything is visible by default: the script adds .l-wait only to things still below the fold, then swaps it for .l-in. */
+html.js #landing .l-wait{opacity:0}
+#landing .l-in{animation:l-rise .75s var(--ease-out) both}
+@keyframes l-rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes l-up{from{transform:translateY(108%)}}
+@keyframes l-pop{from{opacity:0;transform:translateY(14px) scale(.94)}}
+@keyframes l-fade{from{opacity:0}}
+@keyframes l-fill{to{transform:scaleX(1)}}
+@keyframes l-run{to{transform:translateX(-50%)}}
+@keyframes l-bob{50%{transform:translateY(-2.4%)}}
+@keyframes l-ring{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.45)}}
+@keyframes l-draw{from{transform:scaleX(0)}}
+@keyframes l-drawy{from{transform:scaleY(0)}}
+@keyframes l-wipe{from{opacity:.86;transform:scaleX(1)}to{opacity:.86;transform:scaleX(0)}}
+@keyframes l-blink{50%{opacity:0}}
+@keyframes l-tap{0%,9%,100%{transform:none}4%{transform:translateY(3px)}}
+
+/* Responsive: 1060, 900, 700 (BRAND §5) */
+@media (max-width:1180px){
+  #landing .l-kinds{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1060px){
+  #landing .l-langs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #landing .l-cast{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #landing .l-start__copy,#landing .l-pick{grid-column:1/-1}
+  #landing .l-cast__say{white-space:normal}
+  #landing .l-ready__lead,#landing .l-rrows{grid-template-columns:minmax(0,1fr)}
+  #landing .l-next{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #landing .l-next li.l-next__h{grid-column:1/-1}
+  #landing .l-next .l-next__wait{grid-column:1/-1}
+}
+@media (max-width:900px){
+  #landing .l-hero__grid{grid-template-columns:minmax(0,1fr);gap:32px;padding-block:20px 20px}
+  #landing .l-hero h1{font-size:clamp(31px,8.7vw,60px)}
+  #landing .l-hello__fig{width:min(70%,320px)}
+  #landing .l-nav__links{display:none}
+  #landing .l-nav__actions{margin-left:auto}
+  #landing .l-path{grid-template-columns:minmax(0,1fr);gap:16px}
+  #landing .l-path::before{top:24px;bottom:24px;left:22px;right:auto;width:4px;height:auto;transform-origin:50% 0}
+  #landing .l-board.is-play .l-path::before{animation-name:l-drawy}
+  #landing .l-path li{grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;grid-template-areas:"dot meta" "dot title";justify-items:start;align-items:center;column-gap:16px;row-gap:0;text-align:left}
+  #landing .l-dot{grid-area:dot;margin:0}
+  #landing .l-path__meta{grid-area:meta;align-self:end}
+  #landing .l-path__title{grid-area:title;align-self:start}
+  #landing .l-steps{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:40px}
+  #landing .l-step{grid-column:1/-1!important;grid-row:auto;grid-template-rows:auto auto;row-gap:16px}
+  #landing .l-ptile:nth-child(n){grid-column:1/-1}
+}
+@media (max-width:700px){
+  #landing .l-btn{min-height:52px;padding:12px 22px;font-size:17px}
+  #landing .l-btn--sm{min-height:44px;padding:8px 14px;font-size:15px}
+  #landing .l-brand{font-size:23px}
+  #landing .l-brand svg{width:32px;height:32px}
+  #landing .l-nav{gap:12px;padding-block:12px}
+  #landing .l-nav__signin{padding:0 8px;font-size:16px}
+  #landing .l-hero__actions .l-btn{flex:1 1 100%}
+  #landing .l-rail__tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #landing .l-rail [role=tab]{min-height:48px;padding:0 6px;font-size:16px}
+  #landing .l-rail [role=tab]::before{display:none}
+  #landing .l-hello__card{grid-template-columns:52px minmax(0,1fr);column-gap:12px;padding:14px}
+  #landing .l-hello__play{width:52px;height:52px}
+  #landing .l-pause{width:44px;height:44px}
+  #landing .l-langs{grid-template-columns:minmax(0,1fr)}
+  #landing .l-lang{min-height:0;padding:36px 18px 20px;border-radius:var(--r-lg)}
+  #landing .l-lang:focus-visible{border-radius:var(--r-lg)}
+  #landing .l-lang__where{max-width:64%}
+  #landing .l-lang__say{max-width:64%;padding-top:14px}
+  #landing .l-lang__disc{right:-18px;bottom:-22px;width:132px}
+  #landing .l-lang__go{margin-top:12px}
+  #landing .l-board{padding:20px 14px;border-radius:var(--r-lg)}
+  #landing .l-wtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  #landing .l-wtabs [role=tab]{min-height:48px;padding:0 6px;font-size:16px}
+  #landing .l-wtabs [role=tab]::before{display:none}
+  #landing .l-next{grid-template-columns:minmax(0,1fr)}
+  #landing .l-tile{border-radius:var(--r-lg)}
+  #landing .l-step:nth-child(1) .l-tile{min-height:220px}
+  #landing .l-step:nth-child(2) .l-tile{min-height:300px}
+  #landing .l-step:nth-child(3) .l-tile{min-height:400px}
+  #landing .l-play{width:60px;height:60px;border-radius:var(--r-md)}
+  #landing .l-play--sm{width:44px;height:44px;border-radius:var(--r-sm)}
+  #landing .l-keys__row{grid-template-columns:minmax(0,1fr);gap:4px}
+  #landing .l-kinds li{padding:10px 14px}
+  #landing .l-cast{grid-template-columns:minmax(0,1fr);gap:14px}
+  #landing .l-cast li{grid-template-columns:76px minmax(0,1fr);grid-template-areas:"disc name" "disc role" "disc say";column-gap:16px;align-items:center;justify-items:start}
+  #landing .l-cast__disc{grid-area:disc;width:76px}
+  #landing .l-cast b{grid-area:name;margin:0;align-self:end}
+  #landing .l-cast__role{grid-area:role;margin:0}
+  #landing .l-cast__say{grid-area:say;margin:6px 0 0;align-self:start}
+  #landing .l-ptile,#landing .l-ready__lead{border-radius:var(--r-lg)}
+  #landing .l-goals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #landing .l-days{gap:6px}
+  #landing .l-rrow{grid-template-columns:minmax(0,1fr);padding:28px 16px 16px}
+  #landing .l-rrow__chips{grid-column:1}
+  #landing .l-rrow .l-chip{white-space:normal}
+  #landing .l-pick{border-radius:var(--r-lg)}
+  #landing .l-pick ul{grid-template-columns:minmax(0,1fr);gap:10px}
+  #landing .l-lcard{min-height:64px;padding:8px 12px}
+  #landing .l-badge{width:44px;height:44px;font-size:16px}
+  #landing .l-foot__links{margin-left:-12px;width:100%}
+  #landing .l-foot__legal{margin-left:0;width:100%}
+}
+@media (max-width:380px){#landing .l-nav .l-brand span{display:none}#landing .l-nav .l-brand{min-width:44px}}
+/* Wide screens: scale the whole page so it fills the window instead of floating in a narrow column. */
+@media (min-width:1900px){#landing{zoom:1.06}}
+@media (min-width:2050px){#landing{zoom:1.14}}
+@media (min-width:2200px){#landing{zoom:1.22}}
+@media (min-width:2360px){#landing{zoom:1.31}}
+@media (min-width:2520px){#landing{zoom:1.4}}
+@media (min-width:2700px){#landing{zoom:1.5}}
+@media (min-width:2880px){#landing{zoom:1.6}}
+@media (min-width:3060px){#landing{zoom:1.7}}
+@media (min-width:3240px){#landing{zoom:1.8}}
+@media (min-width:3420px){#landing{zoom:1.9}}
+@media (min-width:3600px){#landing{zoom:2}}
+@media (min-width:3800px){#landing{zoom:2.11}}
+@media (min-width:4100px){#landing{zoom:2.28}}
+@media (min-width:4600px){#landing{zoom:2.55}}
+@media (min-width:5100px){#landing{zoom:2.83}}
+@media (prefers-reduced-motion:reduce){
+  #landing *,#landing *::before,#landing *::after{animation:none!important;scroll-behavior:auto!important}
+  #landing .l-hello__disc,#landing .l-hello__rise,#landing .l-hello__card{transform:none;transition:opacity 120ms linear}
+  #landing .l-hello__slide{transition:visibility 0s linear 120ms}
+  #landing .l-hello__slide.is-on{transition-delay:0s}
+  #landing .l-btn,#landing .l-hello__play,#landing .l-arr,#landing .l-lang,#landing .l-lang__disc,#landing .l-lang__disc img,#landing .l-cast__disc img,#landing .l-lcard,#landing .l-pause{transition:none}
+  #landing .l-week__bg{transition:opacity 120ms linear}
+  #landing .l-pause{display:none}
+  html.js #landing .l-band__track{flex-wrap:wrap;justify-content:center;width:auto}
+  html.js #landing .l-band ul{flex:0 1 auto;flex-wrap:wrap}
+  #landing .l-band{padding-inline:var(--gut)}
+  html.js #landing .l-band ul+ul{display:none}
+}
+
+</style>
+  </head>
+  <body>
+    <div id="landing">
+  <a class="l-skip" href="#l-main">Skip to content</a>
+
+  <header id="l-hero" class="l-hero on-dark">
+    <div class="l-marks" aria-hidden="true"></div>
+    <nav class="l-nav l-wrap" aria-label="Main">
+      <a class="l-brand" href="/" aria-label="Bloom home"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M29 30C17 30 10 22 10 8C22 8 29 15 29 30Z"/><path d="M35 30C35 15 43 7 56 7C56 20 48 29 35 30Z"/><path d="M29 57C14 57 5 47 5 32V28C19 28 29 36 29 49Z"/><path d="M35 57V49C35 36 45 28 59 28V32C59 47 50 57 35 57Z"/></svg><span>Bloom</span></a>
+      <ul class="l-nav__links"><li><a href="#l-languages">Languages</a></li><li><a href="#l-week">Your first week</a></li><li><a href="#l-practice">How you learn</a></li><li><a href="#l-ready">What’s ready</a></li></ul>
+      <div class="l-nav__actions"><a class="l-nav__signin" href="/signin?mode=signin">Sign in</a><a class="l-btn l-btn--leaf l-btn--sm" href="/signin?mode=signup" data-hello-cta>Start free</a></div>
+    </nav>
+
+    <div class="l-wrap l-hero__grid">
+      <div class="l-hero__copy">
+        <h1 id="l-hero-title"><span class="l-line"><span>Speak the language</span></span> <span class="l-line"><span>you grew up around.</span></span></h1>
+        <p class="l-lede">Short daily lessons in <span lang="yo">Yorùbá</span>, Igbo, Hausa, <span lang="sw">Kiswahili</span>, Ibibio and English. <b>By Day 7 you can greet people, thank them and introduce yourself</b>, out loud and spelled with the right marks.</p>
+        <div class="l-hero__actions">
+          <a class="l-btn l-btn--leaf" href="/signin?mode=signup" data-hello-cta>Start learning free <svg class="l-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="l-btn l-btn--on-dark" href="#l-week">See your first week</a>
+        </div>
+        <p class="l-hero__note">Free to start. A few minutes a day, on your phone.</p>
+      </div>
+
+      <div class="l-hello" id="l-hello" role="group" aria-roledescription="carousel" aria-label="Good morning in six languages">
+        <div class="l-hello__slides" aria-live="off">
+          <div class="l-hello__slide is-on" id="l-hello-yoruba" data-lang="yoruba" role="tabpanel" aria-labelledby="l-tab-yoruba">
+            <div class="l-hello__fig"><div class="l-hello__disc"></div><div class="l-hello__rise"><img class="l-hello__face" src="/characters/tola.svg" alt="" width="296" height="296" decoding="async"></div></div>
+            <div class="l-hello__card">
+              <button class="l-hello__play" type="button" data-src="/audio/hello/yo.mp3" aria-label="Hear Mama Tola say Ẹ káàárọ̀"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+              <p class="l-hello__word" lang="yo">Ẹ káàárọ̀</p>
+              <p class="l-hello__gloss">Good morning, to an elder</p>
+              <p class="l-hello__meta"><span><b>Mama Tola</b> · fabric stall, Ibadan</span><span class="l-chip">AI voice</span></p>
+            </div>
+          </div>
+          <div class="l-hello__slide" id="l-hello-igbo" data-lang="igbo" role="tabpanel" aria-labelledby="l-tab-igbo">
+            <div class="l-hello__fig"><div class="l-hello__disc"></div><div class="l-hello__rise"><img class="l-hello__face" src="/characters/chidi.svg" alt="" width="296" height="296" decoding="async"></div></div>
+            <div class="l-hello__card">
+              <button class="l-hello__play" type="button" data-src="/audio/hello/ig.mp3" aria-label="Hear Chidi say Ụtụtụ ọma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+              <p class="l-hello__word" lang="ig">Ụtụtụ ọma</p>
+              <p class="l-hello__gloss">Good morning</p>
+              <p class="l-hello__meta"><span><b>Chidi</b> · phone repairs, Enugu</span><span class="l-chip">AI voice</span></p>
+            </div>
+          </div>
+          <div class="l-hello__slide" id="l-hello-hausa" data-lang="hausa" role="tabpanel" aria-labelledby="l-tab-hausa">
+            <div class="l-hello__fig"><div class="l-hello__disc"></div><div class="l-hello__rise"><img class="l-hello__face" src="/characters/aisha.svg" alt="" width="296" height="296" decoding="async"></div></div>
+            <div class="l-hello__card">
+              <button class="l-hello__play" type="button" data-src="/audio/hello/ha.mp3" aria-label="Hear Aisha say Ina kwana?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+              <p class="l-hello__word" lang="ha">Ina kwana?</p>
+              <p class="l-hello__gloss">Good morning. Literally: did you sleep well?</p>
+              <p class="l-hello__meta"><span><b>Aisha</b> · tailor, Kano</span><span class="l-chip">AI voice</span></p>
+            </div>
+          </div>
+          <div class="l-hello__slide" id="l-hello-swahili" data-lang="swahili" role="tabpanel" aria-labelledby="l-tab-swahili">
+            <div class="l-hello__fig"><div class="l-hello__disc"></div><div class="l-hello__rise"><img class="l-hello__face" src="/characters/baraka.svg" alt="" width="296" height="296" decoding="async"></div></div>
+            <div class="l-hello__card">
+              <button class="l-hello__play" type="button" data-src="/audio/hello/sw.mp3" aria-label="Hear Baraka say Habari za asubuhi?"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+              <p class="l-hello__word" lang="sw">Habari za asubuhi?</p>
+              <p class="l-hello__gloss">Good morning</p>
+              <p class="l-hello__meta"><span><b>Baraka</b> · tour guide, Mombasa</span><span class="l-chip">AI voice</span></p>
+            </div>
+          </div>
+          <div class="l-hello__slide" id="l-hello-ibibio" data-lang="ibibio" role="tabpanel" aria-labelledby="l-tab-ibibio">
+            <div class="l-hello__fig"><div class="l-hello__disc"></div><div class="l-hello__rise"><img class="l-hello__face" src="/characters/ekaette.svg" alt="" width="296" height="296" decoding="async"></div></div>
+            <div class="l-hello__card">
+              <button class="l-hello__play" type="button" disabled aria-label="No audio yet for Ibibio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+              <p class="l-hello__word" lang="ibb">Amesiere</p>
+              <p class="l-hello__gloss">Good morning, to one person</p>
+              <p class="l-hello__meta"><span><b>Ekaette</b> · nurse, Uyo</span><span class="l-chip l-chip--pending">No audio yet</span></p>
+            </div>
+          </div>
+          <div class="l-hello__slide" id="l-hello-english" data-lang="english" role="tabpanel" aria-labelledby="l-tab-english">
+            <div class="l-hello__fig"><div class="l-hello__disc"></div><div class="l-hello__rise"><img class="l-hello__face" src="/characters/bisi.svg" alt="" width="296" height="296" decoding="async"></div></div>
+            <div class="l-hello__card">
+              <button class="l-hello__play" type="button" data-src="/audio/hello/en.mp3" aria-label="Hear Mrs Bisi say Good morning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+              <p class="l-hello__word" lang="en">Good morning.</p>
+              <p class="l-hello__gloss">Clear, polite English for work</p>
+              <p class="l-hello__meta"><span><b>Mrs Bisi</b> · office manager, Abuja</span><span class="l-chip">AI voice</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="l-wrap l-rail">
+      <div class="l-rail__tabs" role="tablist" aria-label="Hear good morning in">
+        <button role="tab" id="l-tab-yoruba" aria-controls="l-hello-yoruba" aria-selected="true" data-lang="yoruba" type="button"><span lang="yo">Yorùbá</span></button>
+        <button role="tab" id="l-tab-igbo" aria-controls="l-hello-igbo" aria-selected="false" tabindex="-1" data-lang="igbo" type="button">Igbo</button>
+        <button role="tab" id="l-tab-hausa" aria-controls="l-hello-hausa" aria-selected="false" tabindex="-1" data-lang="hausa" type="button">Hausa</button>
+        <button role="tab" id="l-tab-swahili" aria-controls="l-hello-swahili" aria-selected="false" tabindex="-1" data-lang="swahili" type="button"><span lang="sw">Kiswahili</span></button>
+        <button role="tab" id="l-tab-ibibio" aria-controls="l-hello-ibibio" aria-selected="false" tabindex="-1" data-lang="ibibio" type="button">Ibibio</button>
+        <button role="tab" id="l-tab-english" aria-controls="l-hello-english" aria-selected="false" tabindex="-1" data-lang="english" type="button">English</button>
+      </div>
+    </div>
+
+    <div class="l-band">
+      <div class="l-band__view"><div class="l-band__track">
+        <ul aria-label="Good morning in six languages">
+          <li data-lang="yoruba" lang="yo">Ẹ káàárọ̀</li><li data-lang="igbo" lang="ig">Ụtụtụ ọma</li><li data-lang="hausa" lang="ha">Ina kwana?</li><li data-lang="swahili" lang="sw">Habari za asubuhi?</li><li data-lang="ibibio" lang="ibb">Amesiere</li><li data-lang="english">Good morning.</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li data-lang="yoruba" lang="yo">Ẹ káàárọ̀</li><li data-lang="igbo" lang="ig">Ụtụtụ ọma</li><li data-lang="hausa" lang="ha">Ina kwana?</li><li data-lang="swahili" lang="sw">Habari za asubuhi?</li><li data-lang="ibibio" lang="ibb">Amesiere</li><li data-lang="english">Good morning.</li>
+        </ul>
+      </div></div>
+      <button class="l-pause" type="button" aria-pressed="false" aria-label="Pause the greetings"><svg class="l-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="l-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15l12-7.5z"/></svg></button>
+    </div>
+<script>
+/* Bloom landing: hello rotator, week tabs, entrances and one-shot demos. No framework; stays inline, directly after the hero. */
+(() => {
+  const d = document, h = d.documentElement
+  h.classList.add('js')
+  // Signed-in visitors never see the landing. If the app later shows it (no session after all), start then.
+  if (h.classList.contains('bloom-app-route')) {
+    const mo = new MutationObserver(() => { if (!h.classList.contains('bloom-app-route')) { mo.disconnect(); init() } })
+    return mo.observe(h, { attributes: true, attributeFilter: ['class'] })
+  }
+  init()
+  function init() {
+  const land = d.getElementById('landing'), root = d.getElementById('l-hello'), rail = d.querySelector('.l-rail')
+  if (!root || !rail) return
+  const q = (s, el) => [...(el || d).querySelectorAll(s)]
+  const tabs = q('[role=tab]', rail), ids = tabs.map(t => t.dataset.lang), slides = q('.l-hello__slide', root), live = root.querySelector('.l-hello__slides'), pause = d.querySelector('.l-pause')
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  let i = 0, timer = 0, chosen = false, paused = false, hover = false, audio, playing, wtabs = [], wpanels = [], wbgs = [], board
+  const mark = (list, k) => list.forEach((t, n) => { t.setAttribute('aria-selected', n === k); t.tabIndex = n === k ? 0 : -1 })
+  const replay = el => { el.classList.remove('is-play'); void el.offsetWidth; el.classList.add('is-play') }
+  const week = (k, byUser) => {
+    mark(wtabs, k); wpanels.forEach((p, n) => { p.hidden = n !== k }); wbgs.forEach((b, n) => b.classList.toggle('is-on', n === k))
+    if (byUser && board && board.classList.contains('is-play')) replay(board)
+  }
+  const stop = () => { clearInterval(timer); timer = 0; rail.classList.remove('is-auto') }
+  const start = () => { if (!timer && !chosen && !paused && !hover && !reduce && !d.hidden) { timer = setInterval(() => show(i + 1), 3600); rail.classList.add('is-auto') } }
+  const quiet = () => { if (audio) audio.pause(); if (playing) playing.classList.remove('is-playing'); playing = null }
+  const settle = () => { chosen = true; stop(); live.setAttribute('aria-live', 'polite') }
+  function show(n, byUser) {
+    i = (n + 6) % 6
+    mark(tabs, i)
+    slides.forEach((s, k) => s.classList.toggle('is-on', k === i))
+    if (byUser) {
+      quiet(); settle(); week(i, true)
+      q('[data-hello-cta]').forEach(a => { a.href = '/signin?mode=signup&lang=' + ids[i] })
+    }
+  }
+  const keys = list => list.forEach((t, k) => {
+    t.onclick = () => show(k, true)
+    t.onkeydown = e => {
+      let n = { ArrowRight: k + 1, ArrowLeft: k - 1, Home: 0, End: 5 }[e.key]
+      if (n == null) return
+      e.preventDefault(); n = (n + 6) % 6; show(n, true); list[n].focus()
+    }
+  })
+  keys(tabs)
+  root.addEventListener('click', e => {
+    const b = e.target.closest('.l-hello__play')
+    if (!b || b.disabled) return
+    settle()
+    if (playing === b) return quiet()
+    quiet(); audio = audio || new Audio(); audio.src = b.dataset.src; playing = b; b.classList.add('is-playing')
+    audio.onended = audio.onerror = quiet
+    audio.play().catch(quiet)
+  })
+  ;['pointerenter', 'focusin'].forEach(ev => root.addEventListener(ev, () => { hover = true; stop() }))
+  ;['pointerleave', 'focusout'].forEach(ev => root.addEventListener(ev, () => { hover = false; start() }))
+  // One control stops everything that moves by itself: the rotating greeting, the band and the character's sway.
+  if (pause) pause.onclick = () => { paused = !paused; land.classList.toggle('is-paused', paused); pause.setAttribute('aria-pressed', paused); pause.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' the greetings'); paused ? stop() : start() }
+  d.addEventListener('visibilitychange', () => d.hidden ? stop() : start())
+  // A different language leads each day, so no language is always first. ?hello=0…5 forces one for testing.
+  const now = new Date(), forced = /[?&]hello=([0-5])/.exec(location.search)
+  const first = forced ? +forced[1] : Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5) % 6
+  show(first); start()
+  const later = () => {
+    board = d.querySelector('.l-board'); wtabs = q('[role=tab]', board); wpanels = q('#l-week [role=tabpanel]'); wbgs = q('.l-week__bg'); keys(wtabs); week(chosen ? i : first)
+    if (reduce || !('IntersectionObserver' in window)) return
+    // Entrances: only things still below the fold are held back, and each is released as it scrolls in.
+    const io = new IntersectionObserver(es => {
+      let k = 0
+      es.forEach(e => {
+        if (!e.isIntersecting) return
+        const el = e.target
+        io.unobserve(el)
+        if (el.classList.contains('l-wait')) { el.style.animationDelay = k++ * 80 + 'ms'; el.classList.replace('l-wait', 'l-in') }
+        if (el.hasAttribute('data-play')) el.classList.add('is-play')
+      })
+    }, { rootMargin: '0px 0px -7% 0px', threshold: .1 })
+    q('[data-rise]').forEach(el => { if (el.getBoundingClientRect().top > innerHeight * .92) el.classList.add('l-wait'); io.observe(el) })
+  }
+  d.readyState === 'loading' ? d.addEventListener('DOMContentLoaded', later) : later()
+  }
+})()
+</script>
+  </header>
+
+  <main id="l-main">
+    <section class="l-sec" id="l-languages" aria-labelledby="l-langs-title">
+      <div class="l-wrap">
+        <div class="l-head">
+          <h2 id="l-langs-title" data-rise>Six languages. Pick yours.</h2>
+          <p data-rise>Say it to your grandmother, at the market in Kano, or to your in-laws at the wedding. Four weeks of lessons are ready today (one week in Ibibio).</p>
+        </div>
+        <ul class="l-langs">
+          <li data-rise><a class="l-lang" data-lang="yoruba" href="/signin?mode=signup&amp;lang=yoruba"><span class="l-lang__name" lang="yo">Yorùbá</span><span class="l-lang__where">South-west Nigeria, Benin and the diaspora</span><span class="l-lang__say"><span class="l-lang__hello" lang="yo">Ẹ káàárọ̀</span><span class="l-lang__gloss">Good morning</span></span><span class="l-lang__meta"><span class="l-chip l-chip--lang">Weeks 1–4 ready</span></span><span class="l-lang__go"><span>Start <span lang="yo">Yorùbá</span></span> <svg class="l-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="l-lang__disc" aria-hidden="true"><img src="/characters/tola.svg" alt="" width="200" height="200" loading="lazy" decoding="async"></span></a></li>
+          <li data-rise><a class="l-lang" data-lang="igbo" href="/signin?mode=signup&amp;lang=igbo"><span class="l-lang__name">Igbo</span><span class="l-lang__where">South-east Nigeria and Igbo homes worldwide</span><span class="l-lang__say"><span class="l-lang__hello" lang="ig">Ụtụtụ ọma</span><span class="l-lang__gloss">Good morning</span></span><span class="l-lang__meta"><span class="l-chip l-chip--lang">Weeks 1–4 ready</span></span><span class="l-lang__go">Start Igbo <svg class="l-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="l-lang__disc" aria-hidden="true"><img src="/characters/chidi.svg" alt="" width="200" height="200" loading="lazy" decoding="async"></span></a></li>
+          <li data-rise><a class="l-lang" data-lang="hausa" href="/signin?mode=signup&amp;lang=hausa"><span class="l-lang__name">Hausa</span><span class="l-lang__where">Northern Nigeria, Niger and across West Africa</span><span class="l-lang__say"><span class="l-lang__hello" lang="ha">Ina kwana?</span><span class="l-lang__gloss">Good morning</span></span><span class="l-lang__meta"><span class="l-chip l-chip--lang">Weeks 1–4 ready</span></span><span class="l-lang__go">Start Hausa <svg class="l-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="l-lang__disc" aria-hidden="true"><img src="/characters/aisha.svg" alt="" width="200" height="200" loading="lazy" decoding="async"></span></a></li>
+          <li data-rise><a class="l-lang" data-lang="swahili" href="/signin?mode=signup&amp;lang=swahili"><span class="l-lang__name" lang="sw">Kiswahili</span><span class="l-lang__where">Kenya, Tanzania, Uganda and across East Africa</span><span class="l-lang__say"><span class="l-lang__hello" lang="sw">Habari za asubuhi?</span><span class="l-lang__gloss">Good morning</span></span><span class="l-lang__meta"><span class="l-chip l-chip--lang">Weeks 1–4 ready</span></span><span class="l-lang__go"><span>Start <span lang="sw">Kiswahili</span></span> <svg class="l-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="l-lang__disc" aria-hidden="true"><img src="/characters/baraka.svg" alt="" width="200" height="200" loading="lazy" decoding="async"></span></a></li>
+          <li data-rise><a class="l-lang" data-lang="ibibio" href="/signin?mode=signup&amp;lang=ibibio"><span class="l-lang__name">Ibibio</span><span class="l-lang__where">Akwa Ibom State, Nigeria</span><span class="l-lang__say"><span class="l-lang__hello" lang="ibb">Amesiere</span><span class="l-lang__gloss">Good morning</span></span><span class="l-lang__meta"><span class="l-chip l-chip--lang">Week 1 ready</span><span class="l-chip l-chip--pending">No audio yet</span></span><span class="l-lang__go">Start Ibibio <svg class="l-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="l-lang__disc" aria-hidden="true"><img src="/characters/ekaette.svg" alt="" width="200" height="200" loading="lazy" decoding="async"></span></a></li>
+          <li data-rise><a class="l-lang" data-lang="english" href="/signin?mode=signup&amp;lang=english"><span class="l-lang__name">English</span><span class="l-lang__where">For work, school and phone calls</span><span class="l-lang__say"><span class="l-lang__hello">Good morning.</span><span class="l-lang__gloss">Clear and polite</span></span><span class="l-lang__meta"><span class="l-chip l-chip--lang">Weeks 1–4 ready</span></span><span class="l-lang__go">Start English <svg class="l-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="l-lang__disc" aria-hidden="true"><img src="/characters/bisi.svg" alt="" width="200" height="200" loading="lazy" decoding="async"></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="l-sec l-week" id="l-week" aria-labelledby="l-week-title">
+      <div class="l-week__bg is-on" data-lang="yoruba" aria-hidden="true"></div><div class="l-week__bg" data-lang="igbo" aria-hidden="true"></div><div class="l-week__bg" data-lang="hausa" aria-hidden="true"></div><div class="l-week__bg" data-lang="swahili" aria-hidden="true"></div><div class="l-week__bg" data-lang="ibibio" aria-hidden="true"></div><div class="l-week__bg" data-lang="english" aria-hidden="true"></div>
+      <div class="l-wrap">
+        <div class="l-head">
+          <h2 id="l-week-title" data-rise>Seven days to your first conversation.</h2>
+          <p data-rise>Every week is five short lessons, a review day and a conversation with someone you have met along the way.</p>
+        </div>
+        <div class="l-board" data-rise data-play>
+          <div class="l-wtabs" role="tablist" aria-label="See the week in">
+            <button role="tab" id="l-wtab-yoruba" aria-controls="l-week-yoruba" aria-selected="true" data-lang="yoruba" type="button"><span lang="yo">Yorùbá</span></button>
+            <button role="tab" id="l-wtab-igbo" aria-controls="l-week-igbo" aria-selected="false" tabindex="-1" data-lang="igbo" type="button">Igbo</button>
+            <button role="tab" id="l-wtab-hausa" aria-controls="l-week-hausa" aria-selected="false" tabindex="-1" data-lang="hausa" type="button">Hausa</button>
+            <button role="tab" id="l-wtab-swahili" aria-controls="l-week-swahili" aria-selected="false" tabindex="-1" data-lang="swahili" type="button"><span lang="sw">Kiswahili</span></button>
+            <button role="tab" id="l-wtab-ibibio" aria-controls="l-week-ibibio" aria-selected="false" tabindex="-1" data-lang="ibibio" type="button">Ibibio</button>
+            <button role="tab" id="l-wtab-english" aria-controls="l-week-english" aria-selected="false" tabindex="-1" data-lang="english" type="button">English</button>
+          </div>
+        <div class="l-wpanel" id="l-week-yoruba" data-lang="yoruba" role="tabpanel" aria-labelledby="l-wtab-yoruba">
+          <p class="l-wpanel__out"><b>By Day 7</b> you can greet elders and friends at any time of day, ask how they are, thank them, introduce yourself and say goodbye politely.</p>
+          <ol class="l-path" aria-label="Yorùbá, week 1">
+            <li><span class="l-dot" aria-hidden="true">1</span><span class="l-path__meta">Day 1 · 8 min</span><span class="l-path__title">Good morning, Mama Tola</span></li>
+            <li><span class="l-dot" aria-hidden="true">2</span><span class="l-path__meta">Day 2 · 10 min</span><span class="l-path__title">Hi Tunde, how are you?</span></li>
+            <li><span class="l-dot" aria-hidden="true">3</span><span class="l-path__meta">Day 3 · 10 min</span><span class="l-path__title">Thank you, please, sorry</span></li>
+            <li><span class="l-dot" aria-hidden="true">4</span><span class="l-path__meta">Day 4 · 10 min</span><span class="l-path__title">My name is Tunde</span></li>
+            <li><span class="l-dot" aria-hidden="true">5</span><span class="l-path__meta">Day 5 · 10 min</span><span class="l-path__title">Yes, no, see you tomorrow</span></li>
+            <li><span class="l-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></span><span class="l-path__meta">Day 6 · Review · 8 min</span><span class="l-path__title"><span lang="yo">ẹ, ọ, ṣ</span> and the three tones</span></li>
+            <li><span class="l-dot l-dot--face" aria-hidden="true"><img src="/characters/tola.svg" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="l-path__meta">Day 7 · Chat · 10 min</span><span class="l-path__title">A morning with Mama Tola</span></li>
+          </ol>
+          <ul class="l-next" aria-label="Yorùbá, weeks 2 to 4"><li class="l-next__h" role="presentation"><h3>Then keep going</h3></li><li><b>Week 2</b><span>Family and numbers</span></li><li><b>Week 3</b><span>Food and the market</span></li><li><b>Week 4</b><span>Getting around</span></li></ul>
+        </div>
+        <div class="l-wpanel" id="l-week-igbo" data-lang="igbo" role="tabpanel" aria-labelledby="l-wtab-igbo" hidden>
+          <p class="l-wpanel__out"><b>By Day 7</b> you can greet people at any time of day, ask how they are, thank them, introduce yourself and say goodbye.</p>
+          <ol class="l-path" aria-label="Igbo, week 1">
+            <li><span class="l-dot" aria-hidden="true">1</span><span class="l-path__meta">Day 1 · 8 min</span><span class="l-path__title">Good morning, <span lang="ig">Nne</span></span></li>
+            <li><span class="l-dot" aria-hidden="true">2</span><span class="l-path__meta">Day 2 · 10 min</span><span class="l-path__title"><span lang="ig">Kedụ</span>, Ada?</span></li>
+            <li><span class="l-dot" aria-hidden="true">3</span><span class="l-path__meta">Day 3 · 10 min</span><span class="l-path__title">Thank you, please, sorry</span></li>
+            <li><span class="l-dot" aria-hidden="true">4</span><span class="l-path__meta">Day 4 · 10 min</span><span class="l-path__title">My name is Chidi</span></li>
+            <li><span class="l-dot" aria-hidden="true">5</span><span class="l-path__meta">Day 5 · 10 min</span><span class="l-path__title">Yes, no, see you tomorrow</span></li>
+            <li><span class="l-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></span><span class="l-path__meta">Day 6 · Review · 8 min</span><span class="l-path__title">The dotted vowels <span lang="ig">ị, ọ, ụ</span></span></li>
+            <li><span class="l-dot l-dot--face" aria-hidden="true"><img src="/characters/chidi.svg" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="l-path__meta">Day 7 · Chat · 10 min</span><span class="l-path__title">Chidi’s shop</span></li>
+          </ol>
+          <ul class="l-next" aria-label="Igbo, weeks 2 to 4"><li class="l-next__h" role="presentation"><h3>Then keep going</h3></li><li><b>Week 2</b><span>Family and numbers</span></li><li><b>Week 3</b><span>Food and the market</span></li><li><b>Week 4</b><span>Getting around</span></li></ul>
+        </div>
+        <div class="l-wpanel" id="l-week-hausa" data-lang="hausa" role="tabpanel" aria-labelledby="l-wtab-hausa" hidden>
+          <p class="l-wpanel__out"><b>By Day 7</b> you can greet people at any time of day, ask after their family and work, thank them, introduce yourself and say goodbye.</p>
+          <ol class="l-path" aria-label="Hausa, week 1">
+            <li><span class="l-dot" aria-hidden="true">1</span><span class="l-path__meta">Day 1 · 8 min</span><span class="l-path__title">Good morning, <span lang="ha">Malam</span></span></li>
+            <li><span class="l-dot" aria-hidden="true">2</span><span class="l-path__meta">Day 2 · 10 min</span><span class="l-path__title"><span lang="ha">Lafiya lau</span>, Aisha</span></li>
+            <li><span class="l-dot" aria-hidden="true">3</span><span class="l-path__meta">Day 3 · 10 min</span><span class="l-path__title">Thank you, please, sorry</span></li>
+            <li><span class="l-dot" aria-hidden="true">4</span><span class="l-path__meta">Day 4 · 10 min</span><span class="l-path__title">My name is Musa</span></li>
+            <li><span class="l-dot" aria-hidden="true">5</span><span class="l-path__meta">Day 5 · 10 min</span><span class="l-path__title">Yes, no, see you tomorrow</span></li>
+            <li><span class="l-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></span><span class="l-path__meta">Day 6 · Review · 8 min</span><span class="l-path__title">The hooked letters <span lang="ha">ƙ</span> and <span lang="ha">ɗ</span></span></li>
+            <li><span class="l-dot l-dot--face" aria-hidden="true"><img src="/characters/aisha.svg" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="l-path__meta">Day 7 · Chat · 10 min</span><span class="l-path__title">Aisha’s shop and Malam Musa</span></li>
+          </ol>
+          <ul class="l-next" aria-label="Hausa, weeks 2 to 4"><li class="l-next__h" role="presentation"><h3>Then keep going</h3></li><li><b>Week 2</b><span>Family and numbers</span></li><li><b>Week 3</b><span>Food and the market</span></li><li><b>Week 4</b><span>Getting around</span></li></ul>
+        </div>
+        <div class="l-wpanel" id="l-week-swahili" data-lang="swahili" role="tabpanel" aria-labelledby="l-wtab-swahili" hidden>
+          <p class="l-wpanel__out"><b>By Day 7</b> you can greet friends and elders at any time of day, introduce yourself, say thank you and sorry, and say goodbye.</p>
+          <ol class="l-path" aria-label="Kiswahili, week 1">
+            <li><span class="l-dot" aria-hidden="true">1</span><span class="l-path__meta">Day 1 · 8 min</span><span class="l-path__title"><span lang="sw">Habari</span>, morning to evening</span></li>
+            <li><span class="l-dot" aria-hidden="true">2</span><span class="l-path__meta">Day 2 · 9 min</span><span class="l-path__title">Elders and friends</span></li>
+            <li><span class="l-dot" aria-hidden="true">3</span><span class="l-path__meta">Day 3 · 9 min</span><span class="l-path__title">Thanks, please, sorry</span></li>
+            <li><span class="l-dot" aria-hidden="true">4</span><span class="l-path__meta">Day 4 · 9 min</span><span class="l-path__title">What’s your name?</span></li>
+            <li><span class="l-dot" aria-hidden="true">5</span><span class="l-path__meta">Day 5 · 10 min</span><span class="l-path__title">Yes, no and goodbye</span></li>
+            <li><span class="l-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></span><span class="l-path__meta">Day 6 · Review · 9 min</span><span class="l-path__title">Spell it as you hear it</span></li>
+            <li><span class="l-dot l-dot--face" aria-hidden="true"><img src="/characters/baraka.svg" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="l-path__meta">Day 7 · Chat · 10 min</span><span class="l-path__title">Mombasa and Dar</span></li>
+          </ol>
+          <ul class="l-next" aria-label="Kiswahili, weeks 2 to 4"><li class="l-next__h" role="presentation"><h3>Then keep going</h3></li><li><b>Week 2</b><span>Family, numbers and “I am”</span></li><li><b>Week 3</b><span>Food and the market</span></li><li><b>Week 4</b><span>Getting around</span></li></ul>
+        </div>
+        <div class="l-wpanel" id="l-week-ibibio" data-lang="ibibio" role="tabpanel" aria-labelledby="l-wtab-ibibio" hidden>
+          <p class="l-wpanel__out"><b>By Day 7</b> you can greet people morning and night, ask how they are, thank and welcome them, give your name and say goodbye.</p>
+          <ol class="l-path" aria-label="Ibibio, week 1">
+            <li><span class="l-dot" aria-hidden="true">1</span><span class="l-path__meta">Day 1 · 8 min</span><span class="l-path__title">Good morning, sir and madam</span></li>
+            <li><span class="l-dot" aria-hidden="true">2</span><span class="l-path__meta">Day 2 · 8 min</span><span class="l-path__title">How are you?</span></li>
+            <li><span class="l-dot" aria-hidden="true">3</span><span class="l-path__meta">Day 3 · 9 min</span><span class="l-path__title"><span lang="ibb">Sọsọñọ</span>: thanks and welcome</span></li>
+            <li><span class="l-dot" aria-hidden="true">4</span><span class="l-path__meta">Day 4 · 9 min</span><span class="l-path__title">Names and meeting people</span></li>
+            <li><span class="l-dot" aria-hidden="true">5</span><span class="l-path__meta">Day 5 · 10 min</span><span class="l-path__title">No, goodbye and good night</span></li>
+            <li><span class="l-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></span><span class="l-path__meta">Day 6 · Review · 9 min</span><span class="l-path__title"><span lang="ibb">ọ, ñ</span> and doubled letters</span></li>
+            <li><span class="l-dot l-dot--face" aria-hidden="true"><img src="/characters/ekaette.svg" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="l-path__meta">Day 7 · Chat · 10 min</span><span class="l-path__title">A day at Ekaette’s clinic</span></li>
+          </ol>
+          <ul class="l-next" aria-label="Ibibio, later weeks"><li class="l-next__h" role="presentation"><h3>What comes next</h3></li><li class="l-next__wait"><span>Ibibio has Week 1 only, in text, with no audio yet. We are looking for native speakers to help write and voice the rest.</span></li></ul>
+        </div>
+        <div class="l-wpanel" id="l-week-english" data-lang="english" role="tabpanel" aria-labelledby="l-wtab-english" hidden>
+          <p class="l-wpanel__out"><b>By Day 7</b> you can greet anyone at the right level of formality, introduce yourself at work, and ask, thank and say goodbye politely.</p>
+          <ol class="l-path" aria-label="English, week 1">
+            <li><span class="l-dot" aria-hidden="true">1</span><span class="l-path__meta">Day 1 · 8 min</span><span class="l-path__title">Good morning to good night</span></li>
+            <li><span class="l-dot" aria-hidden="true">2</span><span class="l-path__meta">Day 2 · 8 min</span><span class="l-path__title">How are you?</span></li>
+            <li><span class="l-dot" aria-hidden="true">3</span><span class="l-path__meta">Day 3 · 9 min</span><span class="l-path__title">Please, thank you, sorry</span></li>
+            <li><span class="l-dot" aria-hidden="true">4</span><span class="l-path__meta">Day 4 · 9 min</span><span class="l-path__title">Introducing yourself at work</span></li>
+            <li><span class="l-dot" aria-hidden="true">5</span><span class="l-path__meta">Day 5 · 10 min</span><span class="l-path__title">Yes, no and goodbye</span></li>
+            <li><span class="l-dot" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg></span><span class="l-path__meta">Day 6 · Review · 9 min</span><span class="l-path__title">Say it clearly</span></li>
+            <li><span class="l-dot l-dot--face" aria-hidden="true"><img src="/characters/bisi.svg" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="l-path__meta">Day 7 · Chat · 10 min</span><span class="l-path__title">First day at work</span></li>
+          </ol>
+          <ul class="l-next" aria-label="English, weeks 2 to 4"><li class="l-next__h" role="presentation"><h3>Then keep going</h3></li><li><b>Week 2</b><span>Requests and questions at work and school</span></li><li><b>Week 3</b><span>Phone calls and messages</span></li><li><b>Week 4</b><span>Short presentations and meetings</span></li></ul>
+        </div>
+          <p class="l-week__nojs">Every language follows the same week: five lessons, a review and a conversation.</p>
+          <p class="l-week__foot">Days are a sequence, not a calendar. Do one a day, or three in a sitting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-sec" id="l-practice" aria-labelledby="l-practice-title">
+      <div class="l-wrap">
+        <div class="l-head">
+          <h2 id="l-practice-title" data-rise>Listen. Say it. Spell it.</h2>
+          <p data-rise>Every lesson works your ear, your mouth and your hands, in that order.</p>
+        </div>
+        <div class="l-steps">
+          <figure class="l-step" data-rise data-play>
+            <div class="l-tile" data-lang="hausa" role="img" aria-label="A play button beside the Hausa phrase Na gode, thank you, labelled AI voice.">
+              <div class="l-frag" aria-hidden="true">
+                <span class="l-play l-play--big"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>
+                <span class="l-frag__word" lang="ha">Na gode</span>
+                <span class="l-frag__gloss">thank you</span>
+                <span class="l-chip">AI voice</span>
+              </div>
+            </div>
+            <figcaption><h3>Hear every word</h3><p>Each word and sentence has a voice you can replay as often as you need.</p></figcaption>
+          </figure>
+          <figure class="l-step" data-rise data-play>
+            <div class="l-tile" data-lang="swahili" role="img" aria-label="The Kiswahili phrase Asante sana, with the model voice and your own recording side by side, and a Record button.">
+              <div class="l-frag" aria-hidden="true">
+                <span class="l-frag__word" lang="sw">Asante sana</span>
+                <span class="l-frag__gloss">thank you very much</span>
+                <span class="l-cmp">
+                  <span class="l-cmp__row"><span class="l-play l-play--sm"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span><span class="l-cmp__lane"><span class="l-cmp__label">Model voice</span><span class="l-wave"></span></span></span>
+                  <span class="l-cmp__row"><span class="l-play l-play--sm l-play--you"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span><span class="l-cmp__lane"><span class="l-cmp__label">You</span><span class="l-wave l-wave--you"></span></span></span>
+                </span>
+                <span class="l-rec"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Record</span>
+              </div>
+            </div>
+            <figcaption><h3>Say it, then compare</h3><p>Record yourself and play it back beside the model voice. The recording stays on your device. Bloom never scores your accent; you listen and judge.</p></figcaption>
+          </figure>
+          <figure class="l-step" data-rise data-play>
+            <div class="l-tile" data-lang="yoruba" role="img" aria-label="An answer field showing Ẹ ṣé, above keys for the special letters of Yorùbá, Igbo, Hausa and Ibibio.">
+              <div class="l-frag" aria-hidden="true">
+                <span class="l-field"><span lang="yo">Ẹ ṣé</span><i class="l-caret"></i></span>
+                <span class="l-keys">
+                  <span class="l-keys__row" data-lang="yoruba"><span class="l-keys__name" lang="yo">Yorùbá</span><span class="l-keys__set" lang="yo"><span class="l-key l-key--a">ẹ</span><span class="l-key">ọ</span><span class="l-key l-key--b">ṣ</span><span class="l-key l-key--c">á</span><span class="l-key">à</span></span></span>
+                  <span class="l-keys__row" data-lang="igbo"><span class="l-keys__name">Igbo</span><span class="l-keys__set" lang="ig"><span class="l-key">ị</span><span class="l-key">ọ</span><span class="l-key">ụ</span><span class="l-key">ṅ</span></span></span>
+                  <span class="l-keys__row" data-lang="hausa"><span class="l-keys__name">Hausa</span><span class="l-keys__set" lang="ha"><span class="l-key">ɓ</span><span class="l-key">ɗ</span><span class="l-key">ƙ</span><span class="l-key">ƴ</span></span></span>
+                  <span class="l-keys__row" data-lang="ibibio"><span class="l-keys__name">Ibibio</span><span class="l-keys__set" lang="ibb"><span class="l-key">ọ</span><span class="l-key">ị</span><span class="l-key">ʌ</span><span class="l-key">ñ</span></span></span>
+                </span>
+              </div>
+            </div>
+            <figcaption><h3>Spell it with the right marks</h3><p>The tone marks and special letters each language needs are one tap away, so you never have to hunt for <span lang="yo">ẹ</span>, <span lang="ig">ụ</span> or <span lang="ha">ƙ</span>.</p></figcaption>
+          </figure>
+        </div>
+        <div class="l-kinds" data-rise>
+          <p class="l-kinds__lead" id="l-kinds-title">Eight kinds of exercise keep every lesson moving.</p>
+          <ul aria-labelledby="l-kinds-title"><li>Listen and tap</li><li>Pick the meaning</li><li>Word bank</li><li>Fill the blank</li><li>Dictation</li><li>Match the pairs</li><li>Speak and compare</li><li>Dialogue</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-sec l-people on-dark" id="l-people" aria-labelledby="l-people-title">
+      <div class="l-marks" aria-hidden="true"></div>
+      <div class="l-wrap l-people__grid">
+        <div class="l-head">
+          <h2 id="l-people-title" data-rise>Every language comes with neighbours.</h2>
+          <p data-rise>They greet you first, ask you questions and wait for your answer. Day 7 of every week is a conversation with one of them.</p>
+        </div>
+        <ul class="l-cast">
+          <li data-lang="yoruba" data-rise><span class="l-cast__disc"><img src="/characters/tola.svg" alt="" width="148" height="148" loading="lazy" decoding="async"></span><span class="l-cast__say" lang="yo">Ẹ káàárọ̀</span><b>Mama Tola</b><span class="l-cast__role">Fabric stall, Ibadan</span></li>
+          <li data-lang="yoruba" data-rise><span class="l-cast__disc"><img src="/characters/tunde.svg" alt="" width="148" height="148" loading="lazy" decoding="async"></span><span class="l-cast__say" lang="yo">Báwo ni?</span><b>Tunde</b><span class="l-cast__role">Student, Lagos</span></li>
+          <li data-lang="igbo" data-rise><span class="l-cast__disc"><img src="/characters/chidi.svg" alt="" width="148" height="148" loading="lazy" decoding="async"></span><span class="l-cast__say" lang="ig">Ụtụtụ ọma</span><b>Chidi</b><span class="l-cast__role">Phone repairs, Enugu</span></li>
+          <li data-lang="igbo" data-rise><span class="l-cast__disc"><img src="/characters/ada.svg" alt="" width="148" height="148" loading="lazy" decoding="async"></span><span class="l-cast__say" lang="ig">Ndewo</span><b>Ada</b><span class="l-cast__role">Nursing student, Chidi’s sister</span></li>
+          <li data-lang="hausa" data-rise><span class="l-cast__disc"><img src="/characters/aisha.svg" alt="" width="148" height="148" loading="lazy" decoding="async"></span><span class="l-cast__say" lang="ha">Ina kwana?</span><b>Aisha</b><span class="l-cast__role">Tailor, Kano</span></li>
+          <li data-lang="hausa" data-rise><span class="l-cast__disc"><img src="/characters/musa.svg" alt="" width="148" height="148" loading="lazy" decoding="async"></span><span class="l-cast__say" lang="ha">Sannu</span><b>Malam Musa</b><span class="l-cast__role">Retired teacher, Zaria</span></li>
+          <li data-lang="swahili" data-rise><span class="l-cast__disc"><img src="/characters/baraka.svg" alt="" width="148" height="148" loading="lazy" decoding="async"></span><span class="l-cast__say" lang="sw">Habari za asubuhi?</span><b>Baraka</b><span class="l-cast__role">Tour guide, Mombasa</span></li>
+          <li data-lang="swahili" data-rise><span class="l-cast__disc"><img src="/characters/neema.svg" alt="" width="148" height="148" loading="lazy" decoding="async"></span><span class="l-cast__say" lang="sw">Hujambo?</span><b>Neema</b><span class="l-cast__role">Café owner, Dar es Salaam</span></li>
+          <li data-lang="ibibio" data-rise><span class="l-cast__disc"><img src="/characters/ekaette.svg" alt="" width="148" height="148" loading="lazy" decoding="async"></span><span class="l-cast__say" lang="ibb">Amesiere</span><b>Ekaette</b><span class="l-cast__role">Nurse, Uyo</span></li>
+          <li data-lang="english" data-rise><span class="l-cast__disc"><img src="/characters/bisi.svg" alt="" width="148" height="148" loading="lazy" decoding="async"></span><span class="l-cast__say">Good morning.</span><b>Mrs Bisi</b><span class="l-cast__role">Office manager, Abuja</span></li>
+          <li class="l-cast__pip" data-rise><span class="l-cast__disc"><img src="/characters/pip.svg" alt="" width="148" height="148" loading="lazy" decoding="async"></span><b>Pip</b><span class="l-cast__role">Your guide in every language</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="l-sec l-pacef" id="l-pace" aria-labelledby="l-pace-title">
+      <div class="l-wrap">
+        <div class="l-head">
+          <h2 id="l-pace-title" data-rise>Go at your own pace.</h2>
+          <p data-rise>Bloom never takes anything away for a wrong answer, and a day off doesn’t cost you your streak.</p>
+        </div>
+        <div class="l-pace">
+          <div class="l-ptile" data-rise>
+            <h3>Choose your minutes.</h3>
+            <p>Set a daily goal of 5, 10, 15 or 20 minutes. A lesson takes about ten.</p>
+            <div class="l-pfig" role="img" aria-label="Daily goal options of 5, 10, 15 and 20 minutes, with 10 minutes selected.">
+              <span class="l-goals" aria-hidden="true">
+                <span class="l-goal"><b>5 min</b><span>Easy going</span></span>
+                <span class="l-goal l-goal--on"><b>10 min</b><span>Steady</span></span>
+                <span class="l-goal"><b>15 min</b><span>Keen</span></span>
+                <span class="l-goal"><b>20 min</b><span>All in</span></span>
+              </span>
+            </div>
+          </div>
+          <div class="l-ptile" data-rise data-play>
+            <h3>A day off is fine.</h3>
+            <p>Every lesson earns XP and grows your streak. One rest day a week is built in, so a missed day costs nothing.</p>
+            <div class="l-pfig" role="img" aria-label="A week of practice with one rest day and the streak kept.">
+              <span class="l-days" aria-hidden="true">
+                <i class="l-days__done"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>
+                <i class="l-days__done"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>
+                <i class="l-days__rest"></i>
+                <i class="l-days__done"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>
+                <i class="l-days__done"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>
+                <i class="l-days__today"></i>
+                <i></i>
+                <span class="l-days__cap">A day off. Streak kept.</span>
+              </span>
+            </div>
+          </div>
+          <div class="l-ptile" data-rise data-play>
+            <h3>Stuck? Say so.</h3>
+            <p>Tap “I don’t know” and Bloom shows you the answer, then brings the question back later. Nothing is taken away.</p>
+            <div class="l-pfig" data-lang="hausa" role="img" aria-label="A question asking how to say thank you in Hausa. The I don’t know button has been tapped and the answer, Na gode, is shown.">
+              <span class="l-ask" aria-hidden="true">
+                <span class="l-ask__q">How do you say “thank you”?</span>
+                <span class="l-ask__row"><span class="l-fbtn l-fbtn--tap">I don’t know</span><span class="l-fbtn l-fbtn--off">Check</span></span>
+                <span class="l-ask__a"><b lang="ha">Na gode</b><span>That is “thank you” in Hausa. You will see it again.</span></span>
+              </span>
+            </div>
+          </div>
+          <div class="l-ptile" data-rise data-play>
+            <h3>Know a little already?</h3>
+            <p>Choose “I know some” and start at Week 2. Week 1 stays open, so you can go back to it any time.</p>
+            <div class="l-pfig" data-lang="igbo" role="img" aria-label="Two starting points for Igbo: New to Igbo, or I know some. I know some is selected, starting at Week 2, Family and numbers.">
+              <span class="l-opts" aria-hidden="true">
+                <span class="l-opt"><span><b>New to Igbo</b><span>Start with greetings on Day 1</span></span></span>
+                <span class="l-opt l-opt--on"><span><b>I know some</b><span>I can greet people or follow a little</span></span><span class="l-tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+                <span class="l-optnote">Start at <b>Week 2: Family and numbers</b></span>
+              </span>
+            </div>
+          </div>
+          <div class="l-pband" data-rise>
+            <div>
+              <h3>Not a language?</h3>
+              <p>Tell Bloom what you want to learn and it drafts a short course you can edit, lesson by lesson.</p>
+            </div>
+            <a class="l-btn l-btn--leaf" href="/signin?mode=signup&amp;next=%2Fcreate">Draft a course</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-sec" id="l-ready" aria-labelledby="l-ready-title">
+      <div class="l-wrap">
+        <div class="l-head">
+          <h2 id="l-ready-title" data-rise>What’s ready today.</h2>
+          <p data-rise>Bloom is new. Here is exactly where each language stands.</p>
+        </div>
+        <div class="l-ready">
+          <div class="l-ready__lead" data-rise>
+            <p><b>Weeks 1 to 4 are ready in Yorùbá, Igbo, Hausa, Kiswahili and English.</b> Ibibio has Week 1 while we find native speakers to help with the rest. The full plan is 36 weeks, and more are being written.</p>
+            <p><b>The voices are AI-made.</b> Every lesson says so. Ibibio has no audio yet.</p>
+            <p><b>A native speaker has not reviewed the lessons yet.</b> That check comes next, and each language will say so when it is done. Lessons are drafted from published references.</p>
+          </div>
+          <ul class="l-rrows">
+            <li class="l-rrow" data-lang="yoruba" data-rise data-play><h3 lang="yo">Yorùbá</h3><div class="l-meter"><i></i><i></i><span class="l-meter__cap">4 of 36 weeks ready</span></div><div class="l-rrow__chips"><span class="l-chip l-chip--ready">Weeks 1–4 ready</span><span class="l-chip">AI voice</span><span class="l-chip l-chip--pending">Speaker review pending</span></div></li>
+            <li class="l-rrow" data-lang="igbo" data-rise data-play><h3>Igbo</h3><div class="l-meter"><i></i><i></i><span class="l-meter__cap">4 of 36 weeks ready</span></div><div class="l-rrow__chips"><span class="l-chip l-chip--ready">Weeks 1–4 ready</span><span class="l-chip">AI voice</span><span class="l-chip l-chip--pending">Speaker review pending</span></div></li>
+            <li class="l-rrow" data-lang="hausa" data-rise data-play><h3>Hausa</h3><div class="l-meter"><i></i><i></i><span class="l-meter__cap">4 of 36 weeks ready</span></div><div class="l-rrow__chips"><span class="l-chip l-chip--ready">Weeks 1–4 ready</span><span class="l-chip">AI voice</span><span class="l-chip l-chip--pending">Speaker review pending</span></div></li>
+            <li class="l-rrow" data-lang="swahili" data-rise data-play><h3 lang="sw">Kiswahili</h3><div class="l-meter"><i></i><i></i><span class="l-meter__cap">4 of 36 weeks ready</span></div><div class="l-rrow__chips"><span class="l-chip l-chip--ready">Weeks 1–4 ready</span><span class="l-chip">AI voice</span><span class="l-chip l-chip--pending">Speaker review pending</span></div></li>
+            <li class="l-rrow" data-lang="ibibio" data-rise data-play><h3>Ibibio</h3><div class="l-meter" style="--w:1"><i></i><i></i><span class="l-meter__cap">1 of 36 weeks ready</span></div><div class="l-rrow__chips"><span class="l-chip l-chip--ready">Week 1 ready</span><span class="l-chip l-chip--pending">No audio yet</span><span class="l-chip l-chip--pending">Speaker review pending</span></div></li>
+            <li class="l-rrow" data-lang="english" data-rise data-play><h3>English</h3><div class="l-meter"><i></i><i></i><span class="l-meter__cap">4 of 36 weeks ready</span></div><div class="l-rrow__chips"><span class="l-chip l-chip--ready">Weeks 1–4 ready</span><span class="l-chip">AI voice</span><span class="l-chip l-chip--pending">Speaker review pending</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-start on-dark" id="l-start" aria-labelledby="l-start-title">
+      <div class="l-marks" aria-hidden="true"></div>
+      <div class="l-wrap l-start__grid">
+        <div class="l-start__copy">
+          <h2 id="l-start-title" data-rise>Say your first good morning today.</h2>
+          <p class="l-start__sub" data-rise>Pick a language and Day 1 opens. It takes about eight minutes.</p>
+          <p class="l-start__signin" data-rise>Already learning? <a href="/signin?mode=signin">Sign in</a></p>
+        </div>
+        <div class="l-pick" data-rise>
+          <h3>Choose a language</h3>
+          <ul>
+            <li><a class="l-lcard" data-lang="yoruba" href="/signin?mode=signup&amp;lang=yoruba"><span class="l-badge" aria-hidden="true">Yo</span><span><b lang="yo">Yorùbá</b><span lang="yo">Ẹ káàárọ̀</span></span><svg class="l-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a class="l-lcard" data-lang="igbo" href="/signin?mode=signup&amp;lang=igbo"><span class="l-badge" aria-hidden="true">Ig</span><span><b>Igbo</b><span lang="ig">Ndewo</span></span><svg class="l-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a class="l-lcard" data-lang="hausa" href="/signin?mode=signup&amp;lang=hausa"><span class="l-badge" aria-hidden="true">Ha</span><span><b>Hausa</b><span lang="ha">Sannu</span></span><svg class="l-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a class="l-lcard" data-lang="swahili" href="/signin?mode=signup&amp;lang=swahili"><span class="l-badge" aria-hidden="true">Sw</span><span><b lang="sw">Kiswahili</b><span lang="sw">Hujambo?</span></span><svg class="l-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a class="l-lcard" data-lang="ibibio" href="/signin?mode=signup&amp;lang=ibibio"><span class="l-badge" aria-hidden="true">Ib</span><span><b>Ibibio</b><span lang="ibb">Amesiere</span></span><svg class="l-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a class="l-lcard" data-lang="english" href="/signin?mode=signup&amp;lang=english"><span class="l-badge" aria-hidden="true">En</span><span><b>English</b><span>Good morning.</span></span><svg class="l-arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="l-foot">
+    <div class="l-wrap l-foot__inner">
+      <ul class="l-foot__links">
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="mailto:hello@goalmatic.io">Contact</a></li>
+      </ul>
+      <p class="l-foot__legal">© 2026 Bloom.</p>
+    </div>
+    <div class="l-wrap"><div class="l-foot__word" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M29 30C17 30 10 22 10 8C22 8 29 15 29 30Z"/><path d="M35 30C35 15 43 7 56 7C56 20 48 29 35 30Z"/><path d="M29 57C14 57 5 47 5 32V28C19 28 29 36 29 49Z"/><path d="M35 57V49C35 36 45 28 59 28V32C59 47 50 57 35 57Z"/></svg><span>Bloom</span></div></div>
+  </footer>
+</div>
+    <div id="app"></div>
+    <script type="module" src="/main.ts"></script>
+  </body>
+</html>

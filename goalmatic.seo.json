@@ -1,0 +1,14 @@
+{
+  "$schema": "https://goalmatic.site/schemas/seo-config-v1.json",
+  "title": "Bloom: learn Yorùbá, Igbo, Hausa, Swahili, Ibibio and English",
+  "description": "Short daily lessons in Yorùbá, Igbo, Hausa, Swahili, Ibibio and English. Listen, say it, spell it with the right marks and talk with characters. Free to start.",
+  "image": "https://bloom.goalmatic.io/brand/og-image.png",
+  "favicon": "https://firebasestorage.googleapis.com/v0/b/goalmatics-prod.firebasestorage.app/o/sites%2F31f39281917baa2923b0562541e49f34595f060a6a7b82a00fee84b4a5cfdad4%2Fapp-brand%2Ffavicon%2F0827a2dc63187c4f9ca596c0bea52e212eb1148d3c3ca384b04660d4abf2e3d9%2Ffavicon-64.png?alt=media&token=3b437545-cc6b-4fe3-a6b2-03005ae44e0b",
+  "pages": {
+    "/": {
+      "title": "Bloom: learn Yorùbá, Igbo, Hausa, Swahili, Ibibio and English",
+      "description": "Short daily lessons in Yorùbá, Igbo, Hausa, Swahili, Ibibio and English. Listen, say it, spell it with the right marks and talk with characters. Free to start.",
+      "image": "https://bloom.goalmatic.io/brand/og-image.png"
+    }
+  }
+}

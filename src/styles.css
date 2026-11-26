@@ -1,0 +1,171 @@
+/* Bloom app styles. Every value comes from tokens.css (research/bloom-design-2026-11-26/BRAND.md §13); no colour literals here. */
+@font-face{font-family:Nunito;src:url('/brand/nunito-subset.woff2') format('woff2'),url('/brand/nunito-variable.ttf') format('truetype');font-style:normal;font-weight:200 1000;font-display:swap}
+
+:root{font-synthesis:none;--bloom-bottom-obstruction:16px;scroll-padding-bottom:var(--bloom-bottom-obstruction)}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;background:var(--paper)}
+button,input,textarea,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.on-dark :focus-visible{outline-color:var(--focus-on-dark)}
+
+/* Type scale */
+h1,h2,h3,.brand{font-family:var(--font-display)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:var(--t-h1);line-height:1.1;font-weight:900;letter-spacing:-.025em}
+h2{font-size:var(--t-h2);line-height:1.2;font-weight:800;letter-spacing:-.015em}
+h3{font-size:var(--t-h3);line-height:1.25;font-weight:800;letter-spacing:-.01em}
+p{line-height:1.55}
+@media (max-width:700px){h1{font-size:1.875rem;line-height:1.12}}
+
+/* App frame: a forest sidebar with the mark pattern, and one centred column (up to 1360px) that every page shares.
+   Past 1900px the whole frame scales up in steps, as the landing page does, so a very wide window shows the same composition larger. */
+.app-shell{--shell-zoom:1;min-height:calc(100vh / var(--shell-zoom));padding-left:var(--sidebar)}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:20;display:flex;flex-direction:column;padding:var(--s-5) var(--s-4);background:var(--forest-deep) var(--glyphs) 0 0/80px 40px;color:var(--on-deep)}
+.brand{display:flex;align-items:center;gap:10px;min-height:48px;margin-bottom:var(--s-5);padding:0 var(--s-2);color:var(--on-deep);font-size:1.625rem;font-weight:900;letter-spacing:-.03em;text-decoration:none}
+.bloom-mark{width:34px;height:34px;flex:none;color:var(--forest)}
+.sidebar .bloom-mark{color:var(--leaf)}
+.main-content{width:100%;max-width:calc(var(--page) + 2 * var(--gutter));margin:0 auto;padding:var(--s-7) var(--gutter) var(--s-9)}
+@media (min-width:1900px){.app-shell{--shell-zoom:1.12;zoom:1.12}}
+@media (min-width:2200px){.app-shell{--shell-zoom:1.26;zoom:1.26}}
+@media (min-width:2500px){.app-shell{--shell-zoom:1.4;zoom:1.4}}
+@media (min-width:3000px){.app-shell{--shell-zoom:1.7;zoom:1.7}}
+@media (min-width:3600px){.app-shell{--shell-zoom:2;zoom:2}}
+.main-content>*{min-width:0}
+
+/* Page title row: title, one sentence, optional action. No label above the title. */
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-5);margin-bottom:var(--s-6)}
+.page-head h1{margin:0}
+.page-head p{max-width:36rem;margin:var(--s-2) 0 0;color:var(--ink-2)}
+/* Retired: the small label above titles. Kept quiet for pages not yet migrated. */
+.eyebrow{margin-bottom:var(--s-2);color:var(--ink-3);font-size:var(--t-label);font-weight:600}
+
+/* Buttons (BRAND §12): primary, secondary (quiet), ghost (text-like), small 44px */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:52px;padding:var(--s-3) var(--s-5);border:0;border-radius:var(--r-md);background:var(--forest);color:white;font:800 1.0625rem/1.2 var(--font-display);text-decoration:none;box-shadow:var(--edge) var(--forest-deep);transition:transform var(--dur-press) var(--ease-out),box-shadow var(--dur-press) var(--ease-out),background-color var(--dur-ui) ease}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--forest-deep)}
+.btn.secondary{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line),var(--edge) var(--line)}
+.btn.secondary:active:not(:disabled){box-shadow:inset 0 0 0 1.5px var(--line),0 1px 0 var(--line)}
+.btn.ghost{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:active:not(:disabled){transform:none;box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+/* On forest bands: the leaf button is the one action, the outline button is the quiet one (same pair as the landing page) */
+.btn.leaf{background:var(--leaf);color:var(--forest-deep);box-shadow:var(--edge) var(--leaf-edge)}
+.btn.leaf:active:not(:disabled){box-shadow:0 1px 0 var(--leaf-edge)}
+.btn.on-dark{background:transparent;color:var(--on-deep);box-shadow:inset 0 0 0 1.5px rgb(201 219 196 / .5)}
+.btn.on-dark:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 0 0 1.5px rgb(201 219 196 / .5)}
+.btn.small,.btn--sm{min-height:44px;padding:var(--s-2) var(--s-4);border-radius:var(--r-sm);font-size:.9375rem;box-shadow:var(--edge-sm) var(--forest-deep)}
+.btn.secondary.small,.btn.secondary.btn--sm{box-shadow:inset 0 0 0 1.5px var(--line),var(--edge-sm) var(--line)}
+.btn.ghost.small,.btn.ghost.btn--sm{box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn :where(svg){width:20px;height:20px;flex:none}
+.btn:disabled,button.btn:disabled{opacity:1;background:var(--fill-disabled);color:var(--ink-disabled);box-shadow:none;transform:none;cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover:not(:disabled){background:var(--forest-hover)}
+  .btn.secondary:hover:not(:disabled),.btn.ghost:hover:not(:disabled){background:var(--sunken)}
+  .btn.leaf:hover:not(:disabled){background:color-mix(in srgb,var(--leaf) 86%,white)}
+  .btn.on-dark:hover:not(:disabled){background:rgb(255 255 255 / .08)}
+  .btn :where(svg){transition:transform var(--dur-ui) var(--ease-out)}
+  .btn:hover:not(:disabled) :where(svg:last-child){transform:translateX(3px)}
+}
+
+/* Forms: outlines at 3:1 so empty fields are visible */
+.field{display:grid;gap:var(--s-2)}
+.field label{color:var(--ink);font-size:var(--t-small);font-weight:600}
+.field small{color:var(--ink-2);font-size:var(--t-small);line-height:1.45}
+.field input,.field textarea,.field select,.search-input{width:100%;min-height:52px;padding:var(--s-3) var(--s-4);border:0;border-radius:var(--r-md);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+.field input:focus,.field textarea:focus,.field select:focus,.search-input:focus{box-shadow:inset 0 0 0 2px var(--forest)}
+.field input::placeholder,.field textarea::placeholder,.search-input::placeholder{color:var(--ink-3)}
+.field textarea{min-height:112px;resize:vertical}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-4)}
+.form-grid .wide{grid-column:1/-1}
+
+/* Messages */
+.notice,.error,.success{padding:var(--s-3) var(--s-4);border-radius:var(--r-md);line-height:1.45}
+.notice{background:var(--sunken);color:var(--ink-2)}
+.error{background:var(--danger-tint);color:var(--danger-ink)}
+.success{background:var(--success-tint);color:var(--success-ink)}
+
+/* Course cards (general courses, not languages): white card, colour band, the whole card is the link */
+.course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4)}
+.course-card{position:relative;min-height:240px;display:flex;flex-direction:column;padding:calc(16px + var(--s-5)) var(--s-5) var(--s-5);border-radius:var(--r-lg);background:var(--surface);color:var(--ink);text-decoration:none;box-shadow:inset 0 0 0 1px var(--line),var(--edge) var(--line);overflow:hidden;transition:transform var(--dur-press) var(--ease-out),box-shadow var(--dur-press) var(--ease-out)}
+.course-card::before{content:"";position:absolute;inset:0 0 auto 0;height:16px;background:var(--tone,var(--forest))}
+.course-card:active{transform:translateY(3px);box-shadow:inset 0 0 0 1px var(--line),0 1px 0 var(--line)}
+.course-card h3{margin:var(--s-4) 0 var(--s-2)}
+.course-card p{color:var(--ink-2);font-size:var(--t-small)}
+.course-card__top,.course-card__meta{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);color:var(--ink-2);font-size:var(--t-label);font-weight:600}
+.course-card__meta{margin-top:auto;padding-top:var(--s-3)}
+@media (hover:hover) and (pointer:fine){.course-card:hover{background:var(--sunken)}}
+
+/* Tones: soft grounds and a band colour for general courses. Never full-strength slabs. */
+.tone-sky{--tone:var(--info-ink);--tone-tint:var(--info-tint)}
+.tone-leaf{--tone:var(--forest);--tone-tint:var(--forest-50)}
+.tone-sun{--tone:var(--sun-edge);--tone-tint:var(--sun-tint)}
+.tone-coral{--tone:var(--ember);--tone-tint:var(--danger-tint)}
+.tone-lilac{--tone:color-mix(in srgb,var(--focus) 55%,var(--danger));--tone-tint:color-mix(in srgb,var(--info-tint) 50%,var(--danger-tint))}
+:where(.tone-sky,.tone-leaf,.tone-sun,.tone-coral,.tone-lilac):not(.course-card){background:var(--tone-tint)}
+
+.progress-track{height:12px;margin-top:auto;border-radius:var(--r-pill);background:var(--sunken);overflow:hidden}
+.progress-track span{display:block;height:100%;border-radius:inherit;background:var(--forest)}
+.status-panel{padding:var(--s-4) var(--s-5);border-radius:var(--r-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* Status chip, neutral by default */
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:2px 10px;border-radius:var(--r-pill);background:var(--sunken);color:var(--ink-2);font-size:var(--t-label);font-weight:600;line-height:1.4}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-3)}
+.muted{color:var(--ink-3)}
+.divider{margin:var(--s-5) 0;border:0;border-top:1px solid var(--line)}
+.empty{padding:var(--s-6);border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink-2)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.toast{position:fixed;right:var(--s-5);bottom:var(--s-5);z-index:50;padding:var(--s-3) var(--s-4);border-radius:var(--r-md);background:var(--ink);color:white;box-shadow:var(--float)}
+.skip-link{position:fixed;top:var(--s-2);left:calc(var(--sidebar) + var(--s-2));z-index:100;padding:var(--s-3) var(--s-4);border-radius:var(--r-sm);background:var(--ink);color:white;transform:translateY(-160%)}
+.skip-link:focus{transform:translateY(0)}
+.mobile-nav{display:none}
+
+/* Forest band: the brand's dark field with the mark pattern. Used for the one feature panel on a screen. */
+.band{position:relative;border-radius:var(--r-xl);background:var(--forest-deep) var(--glyphs) 0 0/80px 40px;color:var(--on-deep);overflow:hidden}
+.band h1,.band h2,.band h3{color:var(--on-deep)}
+/* Entrances: parts of a screen rise in, one after another (set --i). Shown as they are when motion is reduced. */
+.rise{animation:rise 520ms var(--ease-out) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.pop{animation:pop 420ms var(--ease-out) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+/* Lesson results (PLAN: research/bloom-gamification-2026-11-26 §2). One short response per result, transform only. */
+@keyframes tl-nudge{0%,100%{transform:none}20%{transform:translateX(-4px)}45%{transform:translateX(3px)}70%{transform:translateX(-2px)}}
+@keyframes tl-settle{0%,100%{transform:none}40%{transform:scale(1.04)}}
+@keyframes tl-lift{0%,100%{transform:none}40%{transform:translateY(-4px)}}
+@keyframes tl-tick{from{opacity:0;transform:scale(.6)}}
+
+@media (max-width:900px){
+  .course-grid{grid-template-columns:1fr 1fr}
+  .app-shell{padding-left:0;padding-bottom:var(--bloom-bottom-obstruction,calc(86px + env(safe-area-inset-bottom)))}
+  .sidebar{position:static;width:auto;height:64px;flex-direction:row;align-items:center;padding:var(--s-2) var(--gutter)}
+  .brand{min-height:44px;margin:0;padding:0;gap:var(--s-2);font-size:1.375rem}
+  .brand .bloom-mark{width:28px;height:28px}
+  .main-content{padding:var(--s-5) var(--gutter) var(--s-7)}
+  .skip-link{left:var(--s-4)}
+  .mobile-nav{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--s-1);min-height:calc(72px + env(safe-area-inset-bottom));padding:var(--s-2) var(--s-2) calc(var(--s-2) + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
+  .mobile-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:var(--r-md);color:var(--ink-2);text-decoration:none}
+  .mobile-nav a{transition:transform var(--dur-press) var(--ease-out)}
+  .mobile-nav a:active{transform:scale(.96)}
+  .mobile-nav a.section-active{background:var(--forest-50);color:var(--forest-deep)}
+  .mobile-nav a.section-active .shell-icon{color:var(--forest)}
+  .mobile-nav small{font-size:var(--t-label);font-weight:700}
+  .page-head{flex-direction:column;align-items:flex-start;gap:var(--s-4);margin-bottom:var(--s-5)}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .wide{grid-column:auto}
+  html:has(.mobile-nav){--bloom-bottom-obstruction:calc(86px + env(safe-area-inset-bottom))}
+  html:has(.mobile-nav):has([data-goalmatic-test-build]){--bloom-bottom-obstruction:calc(128px + env(safe-area-inset-bottom))}
+  body:has([data-goalmatic-test-build]) .mobile-nav::before{content:'';position:absolute;left:0;bottom:100%;width:100%;height:50px;border-top:1px solid var(--line);background:var(--paper);pointer-events:none}
+  body:has(.mobile-nav):has([data-goalmatic-test-build]) [data-goalmatic-test-build]{bottom:calc(78px + env(safe-area-inset-bottom))!important}
+}
+@media (max-width:700px){
+  .course-grid{grid-template-columns:1fr}
+  .actions>.btn{flex:1 1 auto}
+}
+
+html:has([data-goalmatic-test-build]){--bloom-bottom-obstruction:calc(58px + env(safe-area-inset-bottom))}
+body:has([data-goalmatic-test-build]) .lesson-shell{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+[data-motion='reduced'] *,[data-motion='reduced'] *::before,[data-motion='reduced'] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+[data-motion='reduced'] .btn:active,[data-motion='reduced'] .course-card:active,[data-motion='reduced'] .mobile-nav a:active{transform:none}

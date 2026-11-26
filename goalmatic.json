@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "name": "Bloom",
+  "type": "app",
+  "framework": "vue",
+  "apiOrigin": "https://goalmatic.site",
+  "accountId": "tcGHgY62tebsnRr4AMqNRu0XVCo1",
+  "projectId": "31f39281917baa2923b0562541e49f34595f060a6a7b82a00fee84b4a5cfdad4"
+}

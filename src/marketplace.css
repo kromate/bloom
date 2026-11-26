@@ -1,0 +1,54 @@
+/* Marketplace-only styles. Every class is prefixed mk- so nothing leaks into the rest of Bloom. */
+.mk-stack{display:grid;gap:18px;min-width:0}
+.mk-stack.tight{gap:10px}
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:15px}
+.mk-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px;border:1px solid var(--border);border-radius:20px;background:#fff;box-shadow:0 3px 0 #e1e8dd}
+.mk-card h2,.mk-card h3{margin:0;overflow-wrap:anywhere}
+.mk-card p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+.mk-card .mk-actions{margin-top:auto;padding-top:8px}
+.mk-panel{padding:22px;border:1px solid var(--border);border-radius:20px;background:#fff;min-width:0}
+.mk-panel>h2,.mk-panel>h3{margin-bottom:8px}
+.mk-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.85rem;font-weight:700}
+.mk-chip{display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;border-radius:999px;background:#eef3ea;color:#3f5a49;font-size:.78rem;font-weight:800}
+.mk-chip.good{background:#e5f5d4;color:#20573c}.mk-chip.wait{background:#fff3cc;color:#6a5200}.mk-chip.bad{background:#ffe9e2;color:#842e2a}
+.mk-price{font:850 1.35rem var(--font-display);color:var(--ink)}
+.mk-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mk-actions .btn{min-height:44px}
+.mk-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.mk-tabs a,.mk-tabs button{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--muted);font-weight:800;text-decoration:none}
+.mk-tabs a[aria-current=page],.mk-tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.mk-box{padding:14px 16px;border-radius:14px;line-height:1.5;overflow-wrap:anywhere;background:#eff3ec;color:#3f5247}
+.mk-box.good{background:#e5f5d4;color:#20573c}.mk-box.bad{background:#ffe9e2;color:#842e2a}.mk-box.wait{background:#fff3cc;color:#5d4800}
+.mk-box strong{display:block}
+.mk-empty{padding:30px;border:1px dashed #bccbb7;border-radius:20px;text-align:center;background:#fff;color:var(--muted)}
+.mk-empty h2{color:var(--ink);font-size:1.3rem}
+.mk-fieldset{min-width:0;margin:0;padding:16px;border:1px solid var(--border);border-radius:16px}
+.mk-fieldset>legend{padding:0 6px;font-weight:800}
+.mk-choice{display:flex;align-items:flex-start;gap:12px;min-height:44px;padding:9px 4px;cursor:pointer;line-height:1.4;overflow-wrap:anywhere}
+.mk-choice input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--primary)}
+.mk-choice small{display:block;color:var(--muted)}
+.mk-filters{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:end;margin-bottom:18px}
+.mk-filters .field{min-width:0}
+.mk-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.mk-slot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--border);border-radius:14px;background:#fff}
+.mk-slot.picked{border-color:var(--primary);box-shadow:0 0 0 2px #cfe6bd}
+.mk-dl{display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:6px 18px;margin:0}
+.mk-dl dt{color:var(--muted);font-weight:700}.mk-dl dd{margin:0;overflow-wrap:anywhere}
+/* Money lists (price breakdown, earnings): label above value so a narrow aside never splits an amount. Only the amount itself is
+   unbreakable; labels and prose still wrap normally, so nothing forces horizontal page overflow. */
+.mk-dl.mk-money{grid-template-columns:minmax(0,1fr);gap:2px}
+.mk-dl.mk-money dt{overflow-wrap:break-word}
+.mk-dl.mk-money dd{margin-bottom:8px;overflow-wrap:normal}
+.mk-amount{white-space:nowrap;font-variant-numeric:tabular-nums}
+.mk-pre{max-height:320px;overflow:auto;margin:0;padding:12px;border-radius:12px;background:#f3f6ef;font:.78rem/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.mk-link{display:inline-flex;align-items:center;min-height:44px;color:var(--primary);font-weight:800;text-underline-offset:4px;overflow-wrap:anywhere}
+.mk-note{color:var(--muted);font-size:.85rem;line-height:1.5}
+.mk-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;align-items:start}
+.mk-prices .mk-choice small{font-weight:400}
+.mk-price-row{display:grid;gap:6px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;min-width:0}
+.mk-price-row .field{min-width:0}
+.mk-earn{display:grid;gap:8px;min-width:0;padding:14px 16px;border:1px solid var(--border);border-radius:14px}
+.mk-earn h3{margin:0;overflow-wrap:anywhere}
+.mk-section-actions{scroll-margin-bottom:var(--bloom-bottom-obstruction)}
+@media(max-width:1000px){.mk-split{grid-template-columns:1fr}}
+@media(max-width:560px){.mk-filters{grid-template-columns:1fr}.mk-filters .btn{width:100%}.mk-dl{grid-template-columns:1fr;gap:2px}.mk-dl dd{margin-bottom:8px}.mk-actions>.btn{flex:1 1 100%}.mk-panel{padding:18px}}
