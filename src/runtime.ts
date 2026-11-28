@@ -4,6 +4,38 @@ const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1'])
 export const isLive = !LOCAL_HOSTS.has(window.location.hostname)
 
 export function readableError(error: unknown): string { return error instanceof Error && error.message ? error.message : 'This request did not finish. Try again.' }
+
+// Bloom was updated with permissions this learner's install hasn't approved yet: the install predates a release that
+// asked for them, or a staged rollout held it back, while this host serves the newest code. Retrying or reloading can't
+// fix that. Signing in again approves the current release on the same install, so saved learning stays as it is.
+const NEEDS_APPROVAL_CODES = new Set(['PLATFORM_OPERATION_SCOPE_DENIED', 'APP_INSTALL_REVIEW_REQUIRED'])
+/** The shell listens for this and offers "Sign in again" on every screen, not only where the refusal surfaced. */
+export const NEEDS_APPROVAL_EVENT = 'bloom:needs-approval'
+export const NEEDS_APPROVAL_MESSAGE = 'Bloom was updated. Sign in again to carry on.'
+function platformCode(error: unknown): string {
+  if (!isRecord(error)) return ''
+  const code = error.code ?? (isRecord(error.details) ? error.details.code : undefined)
+  return typeof code === 'string' ? code : ''
+}
+export function needsApproval(error: unknown): boolean { return NEEDS_APPROVAL_CODES.has(platformCode(error)) }
+/** Keeps the platform's code, status and details, so callers that classify failures still see a 403 refusal. */
+export class NeedsApprovalError extends Error {
+  readonly code: string
+  readonly status: number
+  readonly details: unknown
+  constructor(cause: unknown) {
+    super(NEEDS_APPROVAL_MESSAGE, { cause })
+    this.name = 'NeedsApprovalError'; this.code = platformCode(cause); this.status = errorStatus(cause); this.details = isRecord(cause) ? cause.details : undefined
+  }
+}
+export function announceNeedsApproval(): void {
+  try { window.dispatchEvent(new CustomEvent(NEEDS_APPROVAL_EVENT)) } catch { /* no DOM events here */ }
+}
+function approvalAware(error: unknown): unknown {
+  if (!needsApproval(error)) return error
+  announceNeedsApproval()
+  return error instanceof NeedsApprovalError ? error : new NeedsApprovalError(error)
+}
 function abortReason(signal?: AbortSignal): Error { return signal?.reason instanceof Error ? signal.reason : new DOMException('The request was canceled', 'AbortError') }
 function throwIfAborted(signal?: AbortSignal): void { if (signal?.aborted) throw abortReason(signal) }
 
@@ -82,7 +114,7 @@ export async function requireSession(options: SessionOptions = {}): Promise<Runt
     throwIfAborted(signal)
     if (!account) throw new Error('Bloom could not confirm your account. Reload the page, or sign in again.')
     return { user, account }
-  }, { signal, deadlineAt, onRetry: options.onRetry })
+  }, { signal, deadlineAt, onRetry: options.onRetry }).catch((error: unknown) => { throw approvalAware(error) })
 }
 
 export interface ExecuteOptions extends Record<string, unknown> { capabilityId?: string; idempotencyKey?: string; signal?: AbortSignal; timeoutMs?: number }
@@ -91,7 +123,7 @@ export async function execute<T = unknown>(operationId: string, input: unknown, 
   if (!app?.execute) throw new Error('You need to sign in to use Bloom. Sign in, then retry.')
   const linked = linkedSignal(options.signal, options.timeoutMs)
   try { return await app.execute(operationId, input, { ...options, signal: linked.signal }) as T }
-  catch (error) { if (linked.timedOut() && errorName(error) === 'AbortError') throw linked.timeoutError; throw error }
+  catch (error) { if (linked.timedOut() && errorName(error) === 'AbortError') throw linked.timeoutError; throw approvalAware(error) }
   finally { linked.clear() }
 }
 

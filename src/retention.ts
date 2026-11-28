@@ -1,5 +1,5 @@
 import { reactive } from 'vue'
-import { execute, isLive, readableError, withTimeout } from './runtime.js'
+import { execute, isLive, needsApproval, readableError, withTimeout } from './runtime.js'
 import { activeIdentitySnapshot as snapshot, readActiveIdentity, subscribeRuntimeIdentity, type RuntimeIdentityState } from './runtimeIdentity.js'
 import { isRecord, type RuntimeIdentity, type UnknownRecord } from './domain.js'
 
@@ -269,6 +269,10 @@ export function friendlyError(error: unknown, area: 'routine' | 'pairs'): string
   if (isStale(error)) return ''
   const code = codeOf(error)
   const message = readableError(error)
+  // Bloom was updated with permissions this install hasn't approved: signing in again fixes it, waiting does not.
+  if (needsApproval(error)) return area === 'routine'
+    ? 'Bloom was updated. Sign in again to set study reminders.'
+    : 'Bloom was updated. Sign in again to use Friends.'
   const denied = ['PLATFORM_OPERATION_SCOPE_DENIED', 'APP_RESOURCE_BINDING_REQUIRED', 'APP_RESOURCE_BINDING_DENIED'].includes(code) || /not authorized for this operation|not an installation binding/i.test(message)
   if (denied) return area === 'routine'
     ? 'Study reminders aren’t switched on for your Bloom account yet. Please try again later.'

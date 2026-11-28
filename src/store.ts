@@ -7,7 +7,7 @@ import { isRecord } from './domain.js'
 import { copyExperience, copyExpectations, validateExperience, validateExpectations } from './lessonExperience.js'
 import type { SessionResult, TrackEnrollment } from './tracks/types.js'
 import { DAYS_PER_WEEK, WEEKS_PER_TRACK, dayId, trackSummary } from './tracks/registry.js'
-import { createCourseRecord, createInterestsRecord, createLearningRecord, isLive, listCourses, listInterestRecords, readableError, requireSession, updateCourseRecord, updateInterestsRecord } from './runtime.js'
+import { createCourseRecord, createInterestsRecord, createLearningRecord, isLive, listCourses, listInterestRecords, needsApproval, readableError, requireSession, updateCourseRecord, updateInterestsRecord } from './runtime.js'
 
 export type BloomMode = 'live' | 'demo'
 export type BloomStatus = 'loading' | 'ready' | 'error'
@@ -342,7 +342,8 @@ async function runBoot(boot: Boot): Promise<void> {
       return
     }
     if (!current) return
-    if (state.fromSnapshot && state.status === 'ready') { state.warning = 'Showing your last saved progress. Bloom will refresh it when your connection is back.'; return }
+    // An unapproved update is not a connection problem: the shell already says to sign in again.
+    if (state.fromSnapshot && state.status === 'ready') { state.warning = needsApproval(error) ? '' : 'Showing your last saved progress. Bloom will refresh it when your connection is back.'; return }
     state.courses = []; state.status = 'error'; state.error = readableError(error)
   } finally {
     const current = activeBoot === boot

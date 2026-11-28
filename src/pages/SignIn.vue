@@ -74,6 +74,8 @@ const heading = computed(() => {
   return track.value ? `Start ${track.value.displayName} free` : 'Create your Bloom account'
 })
 const subheading = computed(() => {
+  // Sent here by "Sign in again" because Bloom was updated: say why, so the learner knows nothing is lost.
+  if (mode.value === 'signin' && queryString(route.query.updated) === '1') return 'Bloom was updated. Sign in to switch on what’s new and pick up where you left off.'
   if (mode.value === 'signin') return 'Sign in to pick up where you left off.'
   return 'Your progress, streak and notes are saved to your account, so you can carry on from any phone or computer.'
 })

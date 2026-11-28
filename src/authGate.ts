@@ -1,4 +1,4 @@
-import { isLive, withTimeout } from './runtime.js'
+import { announceNeedsApproval, isLive, needsApproval, withTimeout } from './runtime.js'
 import { isRecord } from './domain.js'
 import { clearSnapshot } from './store.js'
 
@@ -39,17 +39,22 @@ export async function resolveGate(keepOnNetworkError = false): Promise<GateState
     const user = await withTimeout(auth.getUser(), 12000, 'Bloom took too long to answer. Retry when your connection is stable.')
     return user ? 'signed-in' : 'signed-out'
   } catch (error) {
+    // The install hasn't approved this release yet: signing in again approves it, so send the learner there.
+    if (needsApproval(error)) { announceNeedsApproval(); return 'signed-out' }
     // A slow or failed network is not a sign-out: a returning learner keeps their cached screen.
     const status = isRecord(error) ? Number(error.status) : 0
     return keepOnNetworkError && status !== 401 && status !== 403 ? 'signed-in' : 'signed-out'
   }
 }
 
-export async function signOut(): Promise<void> {
+/** Sign out and return to the landing, or (with `next`, a path in Bloom) to sign-in after an update and then back there. */
+export async function signOut({ next = '' }: { next?: string } = {}): Promise<void> {
   setSignedInHint(false)
   clearSnapshot()
   const auth: unknown = window.GoalmaticAuth
   const logout = isRecord(auth) && typeof auth.logout === 'function' ? auth.logout as () => unknown : null
   try { if (logout) await logout() } catch { /* fall through to a clean reload */ }
-  window.location.assign('/')
+  // `next`: sign straight back in and return there (used when Bloom needs the learner to approve an update).
+  const back = next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\') ? next : ''
+  window.location.assign(back ? `/signin?mode=signin&updated=1&next=${encodeURIComponent(back)}` : '/')
 }
