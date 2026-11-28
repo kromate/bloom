@@ -10,7 +10,7 @@
   "category": "education",
   "version": "0.5.0",
   "releaseType": "minor",
-  "releaseNotes": "Lessons come alive: warm sounds for taps, right and wrong answers, combos and finished lessons (inspired by marimba, thumb piano and talking drum), small celebrations at 3, 5 and 10 in a row, a shine on the progress bar, and a new streak screen after your first lesson of the day. Wrong answers now tell you why. XP rewards fixing mistakes and speaking aloud. Sound, vibration and animations each have their own switch in your profile, and M mutes sound in a lesson.",
+  "releaseNotes": "Smoother updates: when an update needs your OK, Bloom now says “Bloom was updated” with a Sign in again button that brings you straight back to where you were, instead of an error that retrying couldn’t fix. Your saved progress stays as it is.",
   "sourceVersionId": "__LATEST_SAVED_VERSION__",
   "entrypoint": "/",
   "icon": "https://firebasestorage.googleapis.com/v0/b/goalmatics-prod.firebasestorage.app/o/sites%2F31f39281917baa2923b0562541e49f34595f060a6a7b82a00fee84b4a5cfdad4%2Fapp-brand%2Fapp-icon%2Fe004dcc24b6bac2c8e758c8672914646fc799d6b61dc33bfbbea4416c6819c2c%2Ficon-512.png?alt=media&token=9658f7c2-95b9-461b-8a55-f985a357486b",
